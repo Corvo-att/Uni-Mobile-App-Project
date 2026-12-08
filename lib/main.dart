@@ -1,23 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'routes/app_routes.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+import 'app.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-
-      debugShowCheckedModeBanner: false,
-      
-      //initialRoute: AppRoutes.login,
-      
-      routes: AppRoutes.routes,
-
-    );
-  }
-}
+void main() => runApp(const Tsl7tkApp());
