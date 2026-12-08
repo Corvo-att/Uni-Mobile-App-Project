@@ -1,17 +1,84 @@
-# mobile_app_project
+# Tsl7tk Mobile App
 
-A new Flutter project.
+Flutter application connecting car owners in Egypt with mechanics, repair centers, and spare-parts sellers.
 
-## Getting Started
+## Project Structure
 
-This project is a starting point for a Flutter application.
+```text
+lib/
+├── app.dart                              # MaterialApp root with tsl7tkTheme & AppRouter
+├── main.dart                             # Entry point launching Tsl7tkApp
+├── core/
+│   ├── routing/
+│   │   ├── app_routes.dart               # Named route constants
+│   │   ├── app_router.dart               # Central onGenerateRoute handler
+│   │   └── routing.dart                  # Barrel export
+│   ├── theme/
+│   │   ├── app_colors.dart               # Tsl7tkColors palette, tints, and states
+│   │   ├── app_spacing.dart              # Tsl7tkSpacing, Tsl7tkRadius, Tsl7tkSizes
+│   │   ├── app_typography.dart           # Tsl7tkTypography scale
+│   │   ├── app_theme.dart                # tsl7tkTheme() ThemeData
+│   │   └── theme.dart                    # Barrel export
+│   └── widgets/
+│       ├── app_alert.dart                # Tsl7tkAlert (error, success, info)
+│       ├── app_badge.dart                # Tsl7tkBadge (.verified, .topRated)
+│       ├── app_button.dart               # Tsl7tkButton (primary, accent, secondary, inverted, outlined, textLink)
+│       ├── app_chip.dart                 # Tsl7tkFilterChip
+│       ├── app_icon_button.dart          # Tsl7tkCircleIconButton
+│       ├── app_progress_bar.dart         # Tsl7tkProgressBar
+│       ├── app_quick_action_row.dart     # Tsl7tkQuickActionRow (Call, Chat, Directions)
+│       ├── app_rating_row.dart           # Tsl7tkRatingRow
+│       ├── app_section_placeholder.dart  # Starter placeholder card
+│       ├── app_service_tile.dart         # Home 2x2 service grid tile
+│       ├── app_text_field.dart           # Tsl7tkTextField, Tsl7tkSearchField, Tsl7tkDropdownField
+│       ├── app_top_bar.dart              # Tsl7tkAppBar
+│       └── widgets.dart                  # Barrel export
+└── features/
+    └── profile_orders/                   # Group 5: Profile, Vouchers & Orders (Pages 31–38)
+        ├── models/
+        │   └── profile_orders_models.dart
+        ├── screens/
+        │   ├── about_app_screen.dart     # Page 38: About App & Network
+        │   ├── account_profile_screen.dart # Page 31: Account / Profile
+        │   ├── orders_history_screen.dart  # Page 37: Orders & Parts History
+        │   ├── refer_friend_screen.dart  # Page 33: Refer a Friend
+        │   ├── settings_screen.dart      # Page 32: Settings
+        │   └── vouchers_screen.dart      # Pages 34–36: Vouchers shell + Got a code?
+        ├── widgets/
+        │   ├── voucher_card.dart
+        │   ├── vouchers_active_tab.dart  # Page 34: Vouchers — Active
+        │   ├── vouchers_expired_tab.dart # Page 36: Vouchers — Expired
+        │   └── vouchers_used_tab.dart    # Page 35: Vouchers — Used
+        └── profile_orders.dart           # Barrel export
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Team Guidelines
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+1. **Adding your feature pages & routes:**
+   - Create your assigned feature folder under `lib/features/<group_name>/`.
+   - Add your route constants to `AppRoutes` in `lib/core/routing/app_routes.dart`.
+   - Register the routes in `AppRouter.onGenerateRoute` in `lib/core/routing/app_router.dart` (and replace the root `'/'` screen when your team connects the auth/home entry).
+2. **Always import `material_ui`, not `flutter/material.dart`:**
+   This project runs on Flutter 3.50+, where `package:flutter/material.dart` is deprecated in favor of:
+   ```dart
+   import 'package:material_ui/material_ui.dart';
+   ```
+3. **Use the barrel imports for shared UI & routing:**
+   ```dart
+   import 'package:mobile_app_project/core/theme/theme.dart';
+   import 'package:mobile_app_project/core/widgets/widgets.dart';
+   import 'package:mobile_app_project/core/routing/routing.dart';
+   ```
+4. **Never hardcode colors, text styles, or spacing:**
+   Always pull from `Tsl7tkColors`, `Tsl7tkTypography`, `Tsl7tkSpacing`, `Tsl7tkRadius`, and `Tsl7tkSizes`.
+5. **Adding the bundled fonts (`Plus Jakarta Sans` & `Inter`):**
+   `Tsl7tkTypography` already references `'Plus Jakarta Sans'` and `'Inter'`. When you are ready to bundle the `.ttf` font files, place them under `assets/fonts/` and register both families in `pubspec.yaml` under `flutter.fonts` — all screens and widgets will pick them up automatically.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Verification
+
+Run static analysis and widget tests before pushing:
+
+```powershell
+flutter analyze
+flutter test
+```
