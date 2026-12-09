@@ -1,4 +1,4 @@
-export 'models/profile_orders_models.dart';
+export '../../core/models/profile_orders_models.dart';
 export 'screens/about_app_screen.dart';
 export 'screens/account_profile_screen.dart';
 export 'screens/orders_history_screen.dart';

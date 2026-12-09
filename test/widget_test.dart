@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:mobile_app_project/app.dart';
-import 'package:mobile_app_project/core/routing/routing.dart';
+import 'package:mobile_app_project/core/routing/app_routes.dart';
 import 'package:mobile_app_project/core/theme/theme.dart';
 import 'package:mobile_app_project/core/widgets/widgets.dart';
 
@@ -201,7 +201,7 @@ void main() {
       MaterialApp(
         theme: tsl7tkTheme(),
         initialRoute: AppRoutes.root,
-        onGenerateRoute: AppRouter.onGenerateRoute,
+        onGenerateRoute: AppRoutes.onGenerateRoute,
         builder: (BuildContext context, Widget? child) {
           return child ?? const SizedBox.shrink();
         },

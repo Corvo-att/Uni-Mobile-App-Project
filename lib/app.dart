@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'core/routing/routing.dart';
+import 'core/routing/app_routes.dart';
 import 'core/theme/theme.dart';
 
 /// Root widget configuring the Tsl7tk theme and initial navigation route.
@@ -14,7 +14,7 @@ class Tsl7tkApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: tsl7tkTheme(),
       initialRoute: AppRoutes.root,
-      onGenerateRoute: AppRouter.onGenerateRoute,
+      onGenerateRoute: AppRoutes.onGenerateRoute,
     );
   }
 }
