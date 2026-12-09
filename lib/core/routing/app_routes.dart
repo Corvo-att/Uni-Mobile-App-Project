@@ -1,17 +1,91 @@
-/// Named route constants for the Tsl7tk application.
-///
-/// Teammates should add route constants here for their assigned feature groups
-/// as additional screens are built.
-abstract final class AppRoutes {
+import 'package:material_ui/material_ui.dart';
+
+import '../../features/app_settings/app_settings.dart';
+import '../../features/profile_orders/profile_orders.dart';
+import '../theme/theme.dart';
+import '../widgets/widgets.dart';
+
+/// Named route constants, static route map, and argument-aware route generator.
+class AppRoutes {
   static const String root = '/';
 
   // Group 5: Profile, Vouchers & Orders (Pages 31–38)
   static const String profile = '/profile';
   static const String settings = '/settings';
+  static const String settingsOverview = '/settings_overview';
   static const String referFriend = '/refer-friend';
   static const String vouchers = '/vouchers';
   static const String vouchersUsed = '/vouchers/used';
   static const String vouchersExpired = '/vouchers/expired';
   static const String ordersHistory = '/orders';
   static const String aboutApp = '/about';
+
+  /// Simple screens that don't require route arguments.
+  static Map<String, WidgetBuilder> routes = {
+    root: (context) => const AccountProfileScreen(),
+    profile: (context) => const AccountProfileScreen(),
+    settings: (context) => const SettingsScreen(),
+    settingsOverview: (context) => const SettingsOverview(),
+    referFriend: (context) => const ReferFriendScreen(),
+    vouchersUsed: (context) => const VouchersScreen(initialTab: VouchersTab.used),
+    vouchersExpired: (context) => const VouchersScreen(initialTab: VouchersTab.expired),
+    ordersHistory: (context) => const OrdersHistoryScreen(),
+    aboutApp: (context) => const AboutAppScreen(),
+  };
+
+  /// Handles routes that accept arguments, falls back to [routes], and
+  /// shows [_UnknownRouteScreen] for unregistered routes.
+  static Route<dynamic> onGenerateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case AppRoutes.vouchers:
+        final VouchersTab initialTab = settings.arguments is VouchersTab
+            ? settings.arguments! as VouchersTab
+            : VouchersTab.active;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => VouchersScreen(initialTab: initialTab),
+        );
+    }
+
+    final WidgetBuilder? builder = routes[settings.name];
+    if (builder != null) {
+      return MaterialPageRoute<void>(
+        settings: settings,
+        builder: builder,
+      );
+    }
+
+    return MaterialPageRoute<void>(
+      settings: settings,
+      builder: (_) => _UnknownRouteScreen(routeName: settings.name),
+    );
+  }
+}
+
+class _UnknownRouteScreen extends StatelessWidget {
+  const _UnknownRouteScreen({this.routeName});
+
+  final String? routeName;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const Tsl7tkAppBar(title: 'Page not found'),
+      body: Padding(
+        padding: Tsl7tkSpacing.screenAll,
+        child: Center(
+          child: Tsl7tkSectionPlaceholder(
+            icon: Icons.error_outline_rounded,
+            title: 'Route unavailable',
+            description:
+                'No screen is registered for "${routeName ?? 'unknown'}".',
+            primaryActionLabel: 'Go to Home',
+            onPrimaryAction: () => Navigator.of(
+              context,
+            ).pushNamedAndRemoveUntil(AppRoutes.root, (_) => false),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
-import '../models/profile_orders_models.dart';
+import '../../../core/models/profile_orders_models.dart';
 import '../widgets/vouchers_active_tab.dart';
 import '../widgets/vouchers_expired_tab.dart';
 import '../widgets/vouchers_used_tab.dart';

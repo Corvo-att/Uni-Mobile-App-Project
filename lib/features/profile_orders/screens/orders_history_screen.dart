@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
-import '../models/profile_orders_models.dart';
+import '../../../core/models/profile_orders_models.dart';
 
 /// Page 37: Orders & Parts History screen.
 class OrdersHistoryScreen extends StatefulWidget {
