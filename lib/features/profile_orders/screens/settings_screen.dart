@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 
@@ -13,63 +14,33 @@ class SettingsScreen extends StatelessWidget {
       _SettingsEntry(
         icon: Icons.person_outline_rounded,
         title: 'Account info',
-        onTap: () {
-          // TODO(group-4): Navigate to Account Info screen.
-          _showNavigationNote(
-            context,
-            'Account info will connect when Group 4 adds Account & App Settings.',
-          );
-        },
+        onTap: () => Navigator.of(context).pushNamed(AppRoutes.accountInfo),
       ),
       _SettingsEntry(
         icon: Icons.location_on_outlined,
         title: 'Saved addresses',
-        onTap: () {
-          // TODO(group-4): Navigate to Saved Addresses screen.
-          _showNavigationNote(
-            context,
-            'Saved addresses will connect when Group 4 adds Account & App Settings.',
-          );
-        },
+        onTap: () => Navigator.of(context).pushNamed(AppRoutes.savedAddresses),
       ),
       _SettingsEntry(
         icon: Icons.notifications_outlined,
         title: 'Notifications',
         trailingValue: 'Enabled',
         trailingColor: Tsl7tkColors.green,
-        onTap: () {
-          // TODO(group-4): Navigate to Notification Preferences screen.
-          _showNavigationNote(
-            context,
-            'Notification preferences will connect when Group 4 adds Account & App Settings.',
-          );
-        },
+        onTap: () => Navigator.of(context).pushNamed(AppRoutes.notifications),
       ),
       _SettingsEntry(
         icon: Icons.language_outlined,
         title: 'Language',
         trailingValue: 'English',
         trailingColor: Tsl7tkColors.navy,
-        onTap: () {
-          // TODO(group-4): Navigate to Language selection screen.
-          _showNavigationNote(
-            context,
-            'Language selection will connect when Group 4 adds Account & App Settings.',
-          );
-        },
+        onTap: () => Navigator.of(context).pushNamed(AppRoutes.language),
       ),
       _SettingsEntry(
         icon: Icons.public_outlined,
         title: 'Country',
         trailingValue: 'Egypt',
         trailingColor: Tsl7tkColors.navy,
-        onTap: () {
-          // TODO(group-4): Navigate to Country selection screen.
-          _showNavigationNote(
-            context,
-            'Country selection will connect when Group 4 adds Account & App Settings.',
-          );
-        },
+        onTap: () => Navigator.of(context).pushNamed(AppRoutes.country),
       ),
       _SettingsEntry(
         icon: Icons.logout_rounded,
@@ -174,22 +145,32 @@ class SettingsScreen extends StatelessWidget {
             borderRadius: Tsl7tkRadius.cardBorder,
           ),
           title: const Text(
-            'Log out of your account?',
+            'Logout',
             style: Tsl7tkTypography.headlineMedium,
           ),
           content: const Text(
-            'Your vehicles, maintenance history and orders remain linked to your account. Sign in again to access them.',
+            'Are you sure you want to logout?',
             style: Tsl7tkTypography.bodyMedium,
           ),
           actions: <Widget>[
-            Tsl7tkButton(
-              label: 'Stay signed in',
-              variant: Tsl7tkButtonVariant.outlined,
-              outlinedColor: Tsl7tkColors.navy,
+            OutlinedButton(
               onPressed: () => Navigator.of(dialogContext).pop(),
+              style: OutlinedButton.styleFrom(
+                backgroundColor: Tsl7tkColors.white,
+                foregroundColor: Tsl7tkColors.charcoal,
+                side: const BorderSide(color: Tsl7tkColors.chipBorder, width: 1.5),
+                shape: const RoundedRectangleBorder(
+                  borderRadius: Tsl7tkRadius.buttonBorder,
+                ),
+                minimumSize: const Size(0, Tsl7tkSizes.buttonHeight),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Tsl7tkSizes.buttonHorizontalPadding,
+                ),
+              ),
+              child: const Text('Cancel', style: Tsl7tkTypography.labelLarge),
             ),
             Tsl7tkButton(
-              label: 'Log out',
+              label: 'Logout',
               variant: Tsl7tkButtonVariant.accent,
               onPressed: () {
                 Navigator.of(dialogContext).pop();

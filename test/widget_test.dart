@@ -60,8 +60,8 @@ void main() {
     await tester.tap(find.text('Log out'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Log out of your account?'), findsOneWidget);
-    expect(find.text('Stay signed in'), findsOneWidget);
+    expect(find.text('Are you sure you want to logout?'), findsOneWidget);
+    expect(find.text('Cancel'), findsOneWidget);
   });
 
   testWidgets('Page 33 Refer a Friend renders steps and referral code', (

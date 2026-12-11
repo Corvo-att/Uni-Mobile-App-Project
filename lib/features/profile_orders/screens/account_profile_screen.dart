@@ -19,13 +19,8 @@ class AccountProfileScreen extends StatelessWidget {
             _ProfileHeaderCard(
               onOpenSettings: () =>
                   Navigator.of(context).pushNamed(AppRoutes.settings),
-              onSwitchVehicle: () {
-                // TODO(group-4): Navigate to Switch Vehicle screen.
-                _showComingSoon(
-                  context,
-                  'Switch Vehicle will connect when Group 4 adds vehicle switching.',
-                );
-              },
+              onSwitchVehicle: () =>
+                  Navigator.of(context).pushNamed(AppRoutes.switchVehicle),
             ),
             const SizedBox(height: Tsl7tkSpacing.lg),
             _ProfileMenuCard(
