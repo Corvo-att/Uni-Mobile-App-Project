@@ -3,6 +3,7 @@ export 'app_badge.dart';
 export 'app_button.dart';
 export 'app_chip.dart';
 export 'app_icon_button.dart';
+export 'app_logo.dart';
 export 'app_progress_bar.dart';
 export 'app_quick_action_row.dart';
 export 'app_rating_row.dart';

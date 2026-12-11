@@ -16,13 +16,7 @@ class AboutAppScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            // TODO: Replace with Tsl7tk logo asset when provided.
-            Text(
-              'Tsl7tk',
-              style: Tsl7tkTypography.display.copyWith(
-                color: Tsl7tkColors.navy,
-              ),
-            ),
+            const Tsl7tkLogo.lockup(width: 220),
             const SizedBox(height: Tsl7tkSpacing.xs),
             Text(
               'Car care, connected.',
