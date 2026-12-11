@@ -70,7 +70,6 @@ class SwitchVehicleScreen extends StatelessWidget {
                 style: OutlinedButton.styleFrom(
                   backgroundColor: Tsl7tkColors.white,
                   foregroundColor: Tsl7tkColors.charcoal,
-                  overlayColor: Colors.transparent,
                   side: const BorderSide(
                     color: Tsl7tkColors.chipBorder,
                     width: 1.5,
