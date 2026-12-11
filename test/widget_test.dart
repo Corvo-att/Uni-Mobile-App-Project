@@ -180,7 +180,8 @@ void main() {
     await tester.tap(find.text('About App & Network'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Tsl7tk'), findsOneWidget);
+    expect(find.byType(Tsl7tkLogo), findsOneWidget);
+    expect(find.bySemanticsLabel('Tsl7tk logo'), findsOneWidget);
     expect(find.text('For drivers in Egypt'), findsOneWidget);
     expect(find.text('Pilot area: Cairo'), findsOneWidget);
     expect(find.text('A network, not a workshop'), findsOneWidget);

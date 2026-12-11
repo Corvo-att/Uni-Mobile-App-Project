@@ -9,6 +9,9 @@ lib/
 ├── app.dart                              # MaterialApp root with tsl7tkTheme & AppRouter
 ├── main.dart                             # Entry point launching Tsl7tkApp
 ├── core/
+│   ├── assets/
+│   │   ├── app_assets.dart               # Tsl7tkAssets path constants
+│   │   └── assets.dart                   # Barrel export
 │   ├── routing/
 │   │   ├── app_routes.dart               # Named route constants
 │   │   ├── app_router.dart               # Central onGenerateRoute handler
@@ -25,6 +28,7 @@ lib/
 │       ├── app_button.dart               # Tsl7tkButton (primary, accent, secondary, inverted, outlined, textLink)
 │       ├── app_chip.dart                 # Tsl7tkFilterChip
 │       ├── app_icon_button.dart          # Tsl7tkCircleIconButton
+│       ├── app_logo.dart                 # Tsl7tkLogo SVG vector widget
 │       ├── app_progress_bar.dart         # Tsl7tkProgressBar
 │       ├── app_quick_action_row.dart     # Tsl7tkQuickActionRow (Call, Chat, Directions)
 │       ├── app_rating_row.dart           # Tsl7tkRatingRow
@@ -71,7 +75,15 @@ lib/
    ```
 4. **Never hardcode colors, text styles, or spacing:**
    Always pull from `Tsl7tkColors`, `Tsl7tkTypography`, `Tsl7tkSpacing`, `Tsl7tkRadius`, and `Tsl7tkSizes`.
-5. **Adding the bundled fonts (`Plus Jakarta Sans` & `Inter`):**
+5. **Using the brand logo (`Tsl7tkLogo`):**
+   Use `Tsl7tkLogo` from `core/widgets/widgets.dart` (powered by the official SVGs in `assets/logo/`):
+   ```dart
+   const Tsl7tkLogo.lockup(width: 220)       // Full lockup on light backgrounds (>= 200 px)
+   const Tsl7tkLogo.lockupWhite(width: 220)  // Reversed white lockup on navy/dark headers
+   const Tsl7tkLogo.mark(width: 48)          // Square car + wrench mark for smaller spaces (< 200 px)
+   const Tsl7tkLogo.lockupArabic(width: 220) // Arabic lockup
+   ```
+6. **Adding the bundled fonts (`Plus Jakarta Sans` & `Inter`):**
    `Tsl7tkTypography` already references `'Plus Jakarta Sans'` and `'Inter'`. When you are ready to bundle the `.ttf` font files, place them under `assets/fonts/` and register both families in `pubspec.yaml` under `flutter.fonts` — all screens and widgets will pick them up automatically.
 
 ## Verification

@@ -1,0 +1,79 @@
+Tsl7tk logo files
+=================
+
+Colours
+  Navy (primary)     #17365D
+  Dark red (accent)  #790D16
+  Tagline grey       #1F2937
+  White              #FFFFFF
+
+The mark is one path per colour, so it can be recoloured or split apart
+without redrawing anything. Every file is outlined paths, no fonts needed.
+
+
+What each file is
+-----------------
+Tsl7tk-lockup.svg / .png             full logo: mark + name + tagline, 2000 px wide, transparent
+Tsl7tk-mark-square.svg               the mark alone on a square canvas, use for app icons
+Tsl7tk-mark-512 / 192 / 48 / 32 / 16 .png    the mark as PNG, transparent
+Tsl7tk-appicon-1024.png              square icon on white, no transparency (iOS, stores)
+Tsl7tk-adaptive-foreground-1024.png  Android adaptive icon foreground, transparent
+Tsl7tk-lockup-mono.svg / .png        one colour (navy): stamps, invoices, single-colour print
+Tsl7tk-mark-square-mono.svg          one colour mark on a square canvas
+Tsl7tk-mark-mono-512.png             one colour mark, 512 px
+Tsl7tk-lockup-white.svg / .png       reversed (all white) for dark backgrounds
+Tsl7tk-mark-square-white.svg         reversed mark on a square canvas
+Tsl7tk-mark-white-512.png            reversed mark, 512 px
+Tsl7tk-lockup-arabic.svg / .png      Arabic name lockup, same mark and tagline
+
+
+Flutter
+-------
+1. Copy the files into the app, for example assets/logo/
+
+2. pubspec.yaml
+
+   flutter:
+     assets:
+       - assets/logo/
+
+3. Show it
+
+   Image.asset('assets/logo/Tsl7tk-lockup.png', width: 220)
+   Image.asset('assets/logo/Tsl7tk-mark-512.png', width: 96)
+
+   SVG needs the flutter_svg package:
+
+   dependencies:
+     flutter_svg: ^2.0.10
+
+   SvgPicture.asset('assets/logo/Tsl7tk-lockup.svg', width: 220)
+
+4. Launcher icon, with flutter_launcher_icons
+
+   dev_dependencies:
+     flutter_launcher_icons: ^0.13.1
+
+   flutter_launcher_icons:
+     android: true
+     ios: true
+     image_path: "assets/logo/Tsl7tk-appicon-1024.png"
+     adaptive_icon_background: "#FFFFFF"
+     adaptive_icon_foreground: "assets/logo/Tsl7tk-adaptive-foreground-1024.png"
+     remove_alpha_ios: true
+     web:
+       generate: true
+       image_path: "assets/logo/Tsl7tk-mark-512.png"
+       background_color: "#FFFFFF"
+       theme_color: "#17365D"
+
+   then run: dart run flutter_launcher_icons
+
+
+Using it
+--------
+- Lockup at 200 px wide or more. Below that the tagline stops being readable;
+  use the mark on its own instead.
+- Keep clear space around the mark of at least the height of the car roof.
+- On dark backgrounds use the white version, never the navy one on grey.
+- Do not put the mark on a photo without a solid panel behind it.
