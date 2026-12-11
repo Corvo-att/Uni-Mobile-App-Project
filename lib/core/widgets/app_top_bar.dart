@@ -31,31 +31,46 @@ class Tsl7tkAppBar extends StatelessWidget implements PreferredSizeWidget {
         (onBackPressed != null || Navigator.of(context).canPop());
 
     return AppBar(
-      backgroundColor: Tsl7tkColors.navy,
-      foregroundColor: Tsl7tkColors.white,
+      backgroundColor: Tsl7tkColors.white,
+      foregroundColor: Tsl7tkColors.charcoal,
       elevation: 0,
       scrolledUnderElevation: 0,
       automaticallyImplyLeading: false,
+      leadingWidth: canPop ? 64 : null,
       leading: canPop
-          ? IconButton(
-              onPressed: onBackPressed ?? () => Navigator.of(context).maybePop(),
-              tooltip: 'Back',
-              constraints: const BoxConstraints(
-                minWidth: Tsl7tkSizes.minTouchTarget,
-                minHeight: Tsl7tkSizes.minTouchTarget,
-              ),
-              icon: const Icon(
-                Icons.arrow_back_rounded,
-                color: Tsl7tkColors.white,
-                size: Tsl7tkSizes.iconSize,
+          ? Padding(
+              padding: const EdgeInsets.only(left: Tsl7tkSpacing.lg),
+              child: Center(
+                child: Tooltip(
+                  message: 'Back',
+                  child: InkWell(
+                    onTap: onBackPressed ?? () => Navigator.of(context).pop(),
+                    customBorder: const CircleBorder(),
+                    child: Container(
+                      width: Tsl7tkSizes.iconButtonDiameter,
+                      height: Tsl7tkSizes.iconButtonDiameter,
+                      decoration: BoxDecoration(
+                        color: Tsl7tkColors.white,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Tsl7tkColors.chipBorder),
+                      ),
+                      child: const Icon(
+                        Icons.chevron_left_rounded,
+                        color: Tsl7tkColors.charcoal,
+                        size: Tsl7tkSizes.iconSize,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             )
           : null,
-      titleSpacing: canPop ? 0 : Tsl7tkSpacing.lg,
+      titleSpacing: canPop ? Tsl7tkSpacing.md : Tsl7tkSpacing.lg,
       title: Text(
         title,
         style: Tsl7tkTypography.headlineMedium.copyWith(
-          color: Tsl7tkColors.white,
+          color: Tsl7tkColors.charcoal,
+          fontWeight: FontWeight.w700,
         ),
       ),
       actions: actions,

@@ -12,7 +12,14 @@ class AppRoutes {
   // Group 5: Profile, Vouchers & Orders (Pages 31–38)
   static const String profile = '/profile';
   static const String settings = '/settings';
-  static const String settingsOverview = '/settings_overview';
+  static const String accountInfo = '/account_info';
+  static const String savedAddresses = '/saved_addresses';
+  static const String addressDetails = '/address_details';
+  static const String notifications = '/notifications';
+  static const String language = '/language';
+  static const String country = '/country';
+  static const String switchVehicle = '/switch_vehicle';
+  static const String vehicleDetails = '/vehicle_details';
   static const String referFriend = '/refer-friend';
   static const String vouchers = '/vouchers';
   static const String vouchersUsed = '/vouchers/used';
@@ -25,7 +32,14 @@ class AppRoutes {
     root: (context) => const AccountProfileScreen(),
     profile: (context) => const AccountProfileScreen(),
     settings: (context) => const SettingsScreen(),
-    settingsOverview: (context) => const SettingsOverview(),
+    accountInfo: (context) => const AccountInfoScreen(),
+    savedAddresses: (context) => const SavedAddressesScreen(),
+    addressDetails: (context) => const AddressDetailsScreen(),
+    notifications: (context) => const NotificationsScreen(),
+    language: (context) => const LanguageScreen(),
+    country: (context) => const CountryScreen(),
+    switchVehicle: (context) => const SwitchVehicleScreen(),
+    vehicleDetails: (context) => const VehicleDetailsScreen(),
     referFriend: (context) => const ReferFriendScreen(),
     vouchersUsed: (context) => const VouchersScreen(initialTab: VouchersTab.used),
     vouchersExpired: (context) => const VouchersScreen(initialTab: VouchersTab.expired),
