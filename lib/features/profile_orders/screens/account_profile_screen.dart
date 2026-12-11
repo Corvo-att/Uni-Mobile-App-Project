@@ -62,8 +62,8 @@ class AccountProfileScreen extends StatelessWidget {
                 _ProfileMenuEntry(
                   leadingWidget: Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: Tsl7tkSpacing.sm,
-                      vertical: Tsl7tkSpacing.xs,
+                      horizontal: 7,
+                      vertical: 8,
                     ),
                     decoration: const BoxDecoration(
                       color: Tsl7tkColors.navy,
@@ -73,11 +73,16 @@ class AccountProfileScreen extends StatelessWidget {
                     ),
                     child: Text(
                       'PRO',
+                      maxLines: 1,
+                      softWrap: false,
                       style: Tsl7tkTypography.labelSmall.copyWith(
                         color: Tsl7tkColors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
+                  
                   title: 'Tsl7tk Pro',
                   onTap: () {
                     // TODO(group-4): Navigate to Tsl7tk Pro screen.
@@ -436,15 +441,18 @@ class _ProfileMenuCard extends StatelessWidget {
                         children: <Widget>[
                           SizedBox(
                             width: 36,
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child:
-                                  item.leadingWidget ??
-                                  Icon(
-                                    item.icon,
-                                    color: Tsl7tkColors.navy,
-                                    size: Tsl7tkSizes.iconSize,
-                                  ),
+                            child: Center(
+                              child: item.leadingWidget != null
+                                  ? FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.center,
+                                      child: item.leadingWidget,
+                                    )
+                                  : Icon(
+                                      item.icon,
+                                      color: Tsl7tkColors.navy,
+                                      size: Tsl7tkSizes.iconSize,
+                                    ),
                             ),
                           ),
                           const SizedBox(width: Tsl7tkSpacing.sm),
