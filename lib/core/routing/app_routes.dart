@@ -20,6 +20,7 @@ class AppRoutes {
   static const String country = '/country';
   static const String switchVehicle = '/switch_vehicle';
   static const String vehicleDetails = '/vehicle_details';
+  static const String proSubscription = '/pro_subscription';
   static const String referFriend = '/refer-friend';
   static const String vouchers = '/vouchers';
   static const String vouchersUsed = '/vouchers/used';
@@ -40,6 +41,7 @@ class AppRoutes {
     country: (context) => const CountryScreen(),
     switchVehicle: (context) => const SwitchVehicleScreen(),
     vehicleDetails: (context) => const VehicleDetailsScreen(),
+    proSubscription: (context) => const ProSubscriptionScreen(),
     referFriend: (context) => const ReferFriendScreen(),
     vouchersUsed: (context) => const VouchersScreen(initialTab: VouchersTab.used),
     vouchersExpired: (context) => const VouchersScreen(initialTab: VouchersTab.expired),

@@ -84,13 +84,8 @@ class AccountProfileScreen extends StatelessWidget {
                   ),
                   
                   title: 'Tsl7tk Pro',
-                  onTap: () {
-                    // TODO(group-4): Navigate to Tsl7tk Pro screen.
-                    _showComingSoon(
-                      context,
-                      'Tsl7tk Pro details will connect when Group 4 adds the Pro screen.',
-                    );
-                  },
+                  onTap: () =>
+                      Navigator.of(context).pushNamed(AppRoutes.proSubscription),
                 ),
                 _ProfileMenuEntry(
                   icon: Icons.support_agent_outlined,
