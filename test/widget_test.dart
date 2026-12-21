@@ -6,11 +6,142 @@ import 'package:mobile_app_project/core/routing/app_routes.dart';
 import 'package:mobile_app_project/core/theme/theme.dart';
 import 'package:mobile_app_project/core/widgets/widgets.dart';
 
+Widget _buildAtRoute(String route) {
+  return MaterialApp(
+    theme: tsl7tkTheme(),
+    initialRoute: route,
+    onGenerateRoute: AppRoutes.onGenerateRoute,
+  );
+}
+
 void main() {
-  testWidgets('Page 31 Account / Profile renders header and all 8 menu items', (
+  testWidgets('Root route opens Page 1 Login and toggles role', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const Tsl7tkApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Log in to your account'), findsOneWidget);
+    expect(find.text('Car owner'), findsOneWidget);
+    expect(find.text('Provider'), findsOneWidget);
+    expect(find.text('Remember me'), findsOneWidget);
+    expect(find.text('Forgot password?'), findsOneWidget);
+    expect(find.text('Log in'), findsOneWidget);
+    expect(find.text('Continue with Google'), findsOneWidget);
+    expect(find.text('Continue with Apple'), findsOneWidget);
+    expect(find.text('Sign up'), findsOneWidget);
+
+    await tester.tap(find.text('Provider'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Manage workshop requests and customer bookings.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Page 1 Login navigates through Sign up -> OTP -> Vehicle Setup -> Home', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const Tsl7tkApp());
+    await tester.pumpAndSettle();
+
+    // Open Page 2: Create an Account
+    await tester.ensureVisible(find.text('Sign up'));
+    await tester.tap(find.text('Sign up'));
+    await tester.pumpAndSettle();
+    expect(find.text('Create an account'), findsWidgets);
+
+    final Finder fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'Mohamed Ahmed');
+    await tester.enterText(fields.at(1), 'mohamed.ahmed@example.com');
+    await tester.enterText(fields.at(2), 'secret123');
+    await tester.ensureVisible(find.text('Create account'));
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+
+    // Page 3: Email OTP Verification
+    expect(find.text('Verify your email'), findsOneWidget);
+    expect(find.text('mohamed.ahmed@example.com'), findsOneWidget);
+    expect(find.text('Car owner verification'), findsOneWidget);
+
+    final Finder otpFields = find.byType(TextField);
+    for (int i = 0; i < 6; i++) {
+      await tester.enterText(otpFields.at(i), '${i + 1}');
+    }
+    await tester.ensureVisible(find.text('Verify & continue'));
+    await tester.tap(find.text('Verify & continue'));
+    await tester.pumpAndSettle();
+
+    // Page 4: Vehicle Setup
+    expect(find.text('Step 3 of 3'), findsOneWidget);
+    expect(find.text('Account verified!'), findsOneWidget);
+
+    await tester.tap(find.text('Select make (e.g. Toyota, Hyundai)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Toyota'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField).first, 'Corolla');
+    await tester.ensureVisible(find.text('Finish & start exploring'));
+    await tester.tap(find.text('Finish & start exploring'));
+    await tester.pumpAndSettle();
+
+    // Page 5: Home Page
+    expect(find.text('What does your car need today?'), findsOneWidget);
+    expect(find.text('Services'), findsOneWidget);
+    expect(find.text('AI help & support'), findsOneWidget);
+    expect(find.text('Nearby mechanics'), findsOneWidget);
+  });
+
+  testWidgets('Pages 5, 6, 7 Home -> Mechanics -> Mechanic Info flow', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(_buildAtRoute(AppRoutes.home));
+    await tester.pumpAndSettle();
+
+    expect(find.text('What does your car need today?'), findsOneWidget);
+    await tester.ensureVisible(find.text('See all (30)'));
+    await tester.tap(find.text('See all (30)'));
+    await tester.pumpAndSettle();
+
+    // Page 6: Mechanics Page
+    expect(find.text('Mechanics'), findsOneWidget);
+    expect(find.text('Auto Care Center'), findsOneWidget);
+    expect(find.text('El Nasr Auto Service'), findsOneWidget);
+
+    // Filter Open now hides closed mechanic (Heliopolis Quick Fix)
+    await tester.tap(find.text('Open now'));
+    await tester.pumpAndSettle();
+    expect(find.text('Auto Care Center'), findsOneWidget);
+
+    // Open Page 7: Mechanic Info
+    await tester.tap(find.text('Auto Care Center'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Auto Care Center'), findsOneWidget);
+    expect(find.text('Verified workshop'), findsOneWidget);
+    expect(find.text('Tsl7tk partner'), findsOneWidget);
+    expect(find.text('Call'), findsOneWidget);
+    expect(find.text('Chat'), findsOneWidget);
+    expect(find.text('Directions'), findsOneWidget);
+    expect(find.text('About the center'), findsOneWidget);
+    expect(find.text('Book a service'), findsOneWidget);
+
+    // Switch tabs
+    await tester.ensureVisible(find.text('Services & pricing'));
+    await tester.tap(find.text('Services & pricing'));
+    await tester.pumpAndSettle();
+    expect(find.text('Full synthetic oil & filter change'), findsOneWidget);
+
+    await tester.tap(find.text('Reviews'));
+    await tester.pumpAndSettle();
+    expect(find.text('Omar Hassan'), findsOneWidget);
+  });
+
+  testWidgets('Page 31 Account / Profile renders header and all 8 menu items', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(_buildAtRoute(AppRoutes.profile));
 
     expect(find.text('Profile'), findsOneWidget);
     expect(find.text('Mohamed Ahmed'), findsOneWidget);
@@ -41,7 +172,7 @@ void main() {
   testWidgets('Page 32 Settings opens from Profile and displays log out dialog', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const Tsl7tkApp());
+    await tester.pumpWidget(_buildAtRoute(AppRoutes.profile));
 
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
@@ -67,7 +198,7 @@ void main() {
   testWidgets('Page 33 Refer a Friend renders steps and referral code', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const Tsl7tkApp());
+    await tester.pumpWidget(_buildAtRoute(AppRoutes.profile));
 
     await tester.tap(find.text('Refer a friend'));
     await tester.pumpAndSettle();
@@ -82,7 +213,7 @@ void main() {
   testWidgets(
     'Pages 34-36 Vouchers switches Active, Used, Expired and adds promo code',
     (WidgetTester tester) async {
-      await tester.pumpWidget(const Tsl7tkApp());
+      await tester.pumpWidget(_buildAtRoute(AppRoutes.profile));
 
       await tester.tap(find.text('Vouchers'));
       await tester.pumpAndSettle();
@@ -123,7 +254,7 @@ void main() {
   testWidgets(
     'Page 37 Orders & Parts History filters, rates, and opens order details',
     (WidgetTester tester) async {
-      await tester.pumpWidget(const Tsl7tkApp());
+      await tester.pumpWidget(_buildAtRoute(AppRoutes.profile));
 
       await tester.tap(find.text('Your orders'));
       await tester.pumpAndSettle();
@@ -170,7 +301,7 @@ void main() {
   testWidgets('Page 38 About App & Network renders Tsl7tk info cards', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const Tsl7tkApp());
+    await tester.pumpWidget(_buildAtRoute(AppRoutes.profile));
 
     await tester.scrollUntilVisible(
       find.text('About App & Network'),
@@ -195,7 +326,7 @@ void main() {
     expect(find.text('Get Help & Support'), findsOneWidget);
   });
 
-  testWidgets('Unknown route shows Page not found and returns to root', (
+  testWidgets('Unknown route shows Page not found and returns to Home', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
@@ -221,7 +352,7 @@ void main() {
     await tester.tap(find.text('Go to Home'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Mohamed Ahmed'), findsOneWidget);
+    expect(find.text('What does your car need today?'), findsOneWidget);
   });
 
   testWidgets('Custom design system widgets render and handle interactions', (

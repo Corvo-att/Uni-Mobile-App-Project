@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/app_settings/app_settings.dart';
+import '../../features/auth_home_mechanics/auth_home_mechanics.dart';
 import '../../features/profile_orders/profile_orders.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
@@ -8,6 +9,15 @@ import '../widgets/widgets.dart';
 /// Named route constants, static route map, and argument-aware route generator.
 class AppRoutes {
   static const String root = '/';
+
+  // Group 1: Authentication, Home & Mechanics (Pages 1–7)
+  static const String login = '/login';
+  static const String createAccount = '/create-account';
+  static const String otpVerification = '/otp-verification';
+  static const String vehicleSetup = '/vehicle-setup';
+  static const String home = '/home';
+  static const String mechanics = '/mechanics';
+  static const String mechanicInfo = '/mechanic-info';
 
   // Group 5: Profile, Vouchers & Orders (Pages 31–38)
   static const String profile = '/profile';
@@ -30,7 +40,12 @@ class AppRoutes {
 
   /// Simple screens that don't require route arguments.
   static Map<String, WidgetBuilder> routes = {
-    root: (context) => const AccountProfileScreen(),
+    root: (context) => const LoginScreen(),
+    login: (context) => const LoginScreen(),
+    createAccount: (context) => const CreateAccountScreen(),
+    vehicleSetup: (context) => const VehicleSetupScreen(),
+    home: (context) => const HomeScreen(),
+    mechanics: (context) => const MechanicsScreen(),
     profile: (context) => const AccountProfileScreen(),
     settings: (context) => const SettingsScreen(),
     accountInfo: (context) => const AccountInfoScreen(),
@@ -53,6 +68,35 @@ class AppRoutes {
   /// shows [_UnknownRouteScreen] for unregistered routes.
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case AppRoutes.otpVerification:
+        final Object? args = settings.arguments;
+        if (args is OtpVerificationArgs) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => EmailOtpVerificationScreen(
+              email: args.email,
+              isProvider: args.isProvider,
+            ),
+          );
+        }
+        if (args is String && args.isNotEmpty) {
+          return MaterialPageRoute<void>(
+            settings: settings,
+            builder: (_) => EmailOtpVerificationScreen(email: args),
+          );
+        }
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const EmailOtpVerificationScreen(),
+        );
+      case AppRoutes.mechanicInfo:
+        final MechanicProfile mechanic = settings.arguments is MechanicProfile
+            ? settings.arguments! as MechanicProfile
+            : kSampleMechanics.first;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => MechanicInfoScreen(mechanic: mechanic),
+        );
       case AppRoutes.vouchers:
         final VouchersTab initialTab = settings.arguments is VouchersTab
             ? settings.arguments! as VouchersTab
@@ -98,7 +142,7 @@ class _UnknownRouteScreen extends StatelessWidget {
             primaryActionLabel: 'Go to Home',
             onPrimaryAction: () => Navigator.of(
               context,
-            ).pushNamedAndRemoveUntil(AppRoutes.root, (_) => false),
+            ).pushNamedAndRemoveUntil(AppRoutes.home, (_) => false),
           ),
         ),
       ),
