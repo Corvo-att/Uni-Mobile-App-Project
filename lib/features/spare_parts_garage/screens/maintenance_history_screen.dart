@@ -7,10 +7,7 @@ import '../models/spare_parts_garage_models.dart';
 
 /// Page 14: Maintenance History screen.
 class MaintenanceHistoryScreen extends StatefulWidget {
-  const MaintenanceHistoryScreen({
-    super.key,
-    required this.vehicle,
-  });
+  const MaintenanceHistoryScreen({super.key, required this.vehicle});
 
   final GarageVehicle vehicle;
 
@@ -19,8 +16,7 @@ class MaintenanceHistoryScreen extends StatefulWidget {
       _MaintenanceHistoryScreenState();
 }
 
-class _MaintenanceHistoryScreenState
-    extends State<MaintenanceHistoryScreen> {
+class _MaintenanceHistoryScreenState extends State<MaintenanceHistoryScreen> {
   late GarageVehicle _currentVehicle;
   late List<MaintenanceRecord> _records;
 
@@ -78,9 +74,8 @@ class _MaintenanceHistoryScreenState
             _OdometerCard(
               odometerKm: _currentVehicle.odometerKm,
               onUpdateOdometer: () async {
-                final Object? result = await Navigator.of(
-                  context,
-                ).pushNamed(AppRoutes.vehicleDetails);
+                final Object? result = await Navigator.of(context)
+                    .pushNamed(AppRoutes.vehicleDetails);
                 if (result is int && mounted) {
                   setState(() {
                     _currentVehicle = GarageVehicle(
@@ -165,10 +160,7 @@ class _MaintenanceHistoryScreenState
 }
 
 class _VehicleSelectorCard extends StatelessWidget {
-  const _VehicleSelectorCard({
-    required this.vehicle,
-    required this.onTap,
-  });
+  const _VehicleSelectorCard({required this.vehicle, required this.onTap});
 
   final GarageVehicle vehicle;
   final VoidCallback onTap;
@@ -266,6 +258,9 @@ class _OdometerCard extends StatelessWidget {
                 onPressed: onUpdateOdometer,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Tsl7tkColors.white,
+                  textStyle: Tsl7tkTypography.labelSmall.copyWith(
+                    color: Tsl7tkColors.white,
+                  ),
                   side: const BorderSide(color: Tsl7tkColors.white, width: 1),
                   shape: const RoundedRectangleBorder(
                     borderRadius: Tsl7tkRadius.buttonBorder,
@@ -275,7 +270,12 @@ class _OdometerCard extends StatelessWidget {
                     horizontal: Tsl7tkSpacing.md,
                   ),
                 ),
-                child: const Text('Update', style: Tsl7tkTypography.labelSmall),
+                child: Text(
+                  'Update',
+                  style: Tsl7tkTypography.labelSmall.copyWith(
+                    color: Tsl7tkColors.white,
+                  ),
+                ),
               ),
             ],
           ),
