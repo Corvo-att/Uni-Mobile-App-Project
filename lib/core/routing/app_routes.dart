@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/app_settings/app_settings.dart';
 import '../../features/auth_home_mechanics/auth_home_mechanics.dart';
 import '../../features/profile_orders/profile_orders.dart';
+import '../../features/spare_parts_garage/spare_parts_garage.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
 
@@ -18,6 +19,16 @@ class AppRoutes {
   static const String home = '/home';
   static const String mechanics = '/mechanics';
   static const String mechanicInfo = '/mechanic-info';
+
+  // Group: Spare Parts, Ordering & Garage (Pages 8–15)
+  static const String spareParts = '/spare_parts';
+  static const String partInfo = '/part_info';
+  static const String orderDeliveryDetails = '/order_delivery_details';
+  static const String checkout = '/checkout';
+  static const String orderPlaced = '/order_placed';
+  static const String myGarage = '/my_garage';
+  static const String maintenanceHistory = '/maintenance_history';
+  static const String addMaintenance = '/add_maintenance';
 
   // Group 5: Profile, Vouchers & Orders (Pages 31–38)
   static const String profile = '/profile';
@@ -39,13 +50,15 @@ class AppRoutes {
   static const String aboutApp = '/about';
 
   /// Simple screens that don't require route arguments.
-  static Map<String, WidgetBuilder> routes = {
+  static Map<String, WidgetBuilder> routes = <String, WidgetBuilder>{
     root: (context) => const LoginScreen(),
     login: (context) => const LoginScreen(),
     createAccount: (context) => const CreateAccountScreen(),
     vehicleSetup: (context) => const VehicleSetupScreen(),
     home: (context) => const HomeScreen(),
     mechanics: (context) => const MechanicsScreen(),
+    spareParts: (context) => const PartsScreen(),
+    myGarage: (context) => const MyGarageScreen(),
     profile: (context) => const AccountProfileScreen(),
     settings: (context) => const SettingsScreen(),
     accountInfo: (context) => const AccountInfoScreen(),
@@ -58,8 +71,10 @@ class AppRoutes {
     vehicleDetails: (context) => const VehicleDetailsScreen(),
     proSubscription: (context) => const ProSubscriptionScreen(),
     referFriend: (context) => const ReferFriendScreen(),
-    vouchersUsed: (context) => const VouchersScreen(initialTab: VouchersTab.used),
-    vouchersExpired: (context) => const VouchersScreen(initialTab: VouchersTab.expired),
+    vouchersUsed: (context) =>
+        const VouchersScreen(initialTab: VouchersTab.used),
+    vouchersExpired: (context) =>
+        const VouchersScreen(initialTab: VouchersTab.expired),
     ordersHistory: (context) => const OrdersHistoryScreen(),
     aboutApp: (context) => const AboutAppScreen(),
   };
@@ -96,6 +111,62 @@ class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => MechanicInfoScreen(mechanic: mechanic),
+        );
+      case AppRoutes.partInfo:
+        final SparePartItem part = settings.arguments is SparePartItem
+            ? settings.arguments! as SparePartItem
+            : defaultSpareParts.first;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => PartInfoScreen(part: part),
+        );
+
+      case AppRoutes.orderDeliveryDetails:
+        final SparePartOrderDraft draft =
+            settings.arguments is SparePartOrderDraft
+                ? settings.arguments! as SparePartOrderDraft
+                : SparePartOrderDraft(part: defaultSpareParts.first);
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => OrderDeliveryDetailsScreen(draft: draft),
+        );
+
+      case AppRoutes.checkout:
+        final SparePartOrderDraft draft =
+            settings.arguments is SparePartOrderDraft
+                ? settings.arguments! as SparePartOrderDraft
+                : SparePartOrderDraft(part: defaultSpareParts.first);
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => CheckoutScreen(draft: draft),
+        );
+
+      case AppRoutes.orderPlaced:
+        final SparePartOrderDraft draft =
+            settings.arguments is SparePartOrderDraft
+                ? settings.arguments! as SparePartOrderDraft
+                : SparePartOrderDraft(part: defaultSpareParts.first);
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => OrderPlacedScreen(draft: draft),
+        );
+
+      case AppRoutes.maintenanceHistory:
+        final GarageVehicle vehicle = settings.arguments is GarageVehicle
+            ? settings.arguments! as GarageVehicle
+            : defaultGarageVehicles.first;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => MaintenanceHistoryScreen(vehicle: vehicle),
+        );
+
+      case AppRoutes.addMaintenance:
+        final GarageVehicle vehicle = settings.arguments is GarageVehicle
+            ? settings.arguments! as GarageVehicle
+            : defaultGarageVehicles.first;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => AddMaintenanceScreen(vehicle: vehicle),
         );
       case AppRoutes.vouchers:
         final VouchersTab initialTab = settings.arguments is VouchersTab

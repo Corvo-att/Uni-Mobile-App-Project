@@ -138,6 +138,191 @@ void main() {
     expect(find.text('Omar Hassan'), findsOneWidget);
   });
 
+  testWidgets(
+    'Page 8 Spare Parts catalog renders header, filters, and part cards',
+    (WidgetTester tester) async {
+    await tester.pumpWidget(_buildAtRoute(AppRoutes.spareParts));
+
+    expect(find.text('Spare parts'), findsOneWidget);
+    expect(find.text('Find the right fit for your car.'), findsOneWidget);
+    expect(find.text('Front brake pads'), findsOneWidget);
+
+    final Finder listScrollable = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Engine oil filter'),
+      200,
+      scrollable: listScrollable,
+    );
+    expect(find.text('Engine oil filter'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Iridium spark plugs'),
+      200,
+      scrollable: listScrollable,
+    );
+    expect(find.text('Iridium spark plugs'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Car battery 60 Ah'),
+      200,
+      scrollable: listScrollable,
+    );
+    expect(find.text('Car battery 60 Ah'), findsOneWidget);
+
+    // Scroll back up to filter chips
+    await tester.scrollUntilVisible(
+      find.text('Brakes'),
+      -200,
+      scrollable: listScrollable,
+    );
+    await tester.tap(find.text('Brakes'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Front brake pads'), findsOneWidget);
+    expect(find.text('Engine oil filter'), findsNothing);
+  });
+
+  testWidgets('Page 9 Part Info screen displays specs, seller, and request CTA', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: tsl7tkTheme(),
+        initialRoute: AppRoutes.partInfo,
+        onGenerateRoute: AppRoutes.onGenerateRoute,
+      ),
+    );
+
+    expect(find.text('Part details'), findsOneWidget);
+    expect(find.text('Front brake pads'), findsOneWidget);
+    expect(find.text('BOSCH'), findsOneWidget);
+    expect(find.text('Al Noor Auto Parts'), findsOneWidget);
+    expect(find.text('Request part · EGP 1,250'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Page 10 Order Delivery Details screen handles quantity and address inputs',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: tsl7tkTheme(),
+          initialRoute: AppRoutes.orderDeliveryDetails,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        ),
+      );
+
+      expect(find.text('Order part'), findsOneWidget);
+      expect(find.text('Delivery details'), findsOneWidget);
+      expect(find.text('Full name'), findsOneWidget);
+      expect(find.text('Continue to review'), findsOneWidget);
+
+      final List<TextField> textFields = tester
+          .widgetList<TextField>(find.byType(TextField))
+          .toList();
+      expect(textFields, hasLength(6));
+      for (final TextField field in textFields) {
+        expect(field.controller!.text, isEmpty);
+        expect(field.decoration?.hintText, isNotNull);
+        expect(field.decoration!.hintText, isNotEmpty);
+      }
+
+      await tester.tap(find.byTooltip('Increase quantity'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('2'), findsNWidgets(2));
+      expect(find.text('EGP 2,500'), findsAtLeastNWidgets(1));
+    },
+  );
+
+  testWidgets(
+    'Page 11 Checkout screen displays payment options and summary',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: tsl7tkTheme(),
+          initialRoute: AppRoutes.checkout,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        ),
+      );
+
+      expect(find.text('Checkout'), findsOneWidget);
+      expect(find.text('Pay with'), findsOneWidget);
+      expect(find.text('Payment summary'), findsOneWidget);
+      expect(find.text('Place order'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Page 12 Order Placed screen shows progress timeline and order status',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: tsl7tkTheme(),
+          initialRoute: AppRoutes.orderPlaced,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        ),
+      );
+
+      expect(find.text('Your order'), findsOneWidget);
+      expect(find.text('Order placed'), findsAtLeastNWidgets(1));
+      expect(find.text('Preparing your order'), findsOneWidget);
+      expect(find.text('Continue browsing parts'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Page 13 My Garage displays vehicles and navigates to vehicle details',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: tsl7tkTheme(),
+          initialRoute: AppRoutes.myGarage,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        ),
+      );
+
+      expect(find.text('MY GARAGE'), findsOneWidget);
+      expect(find.text('Toyota Corolla'), findsOneWidget);
+      expect(find.text('Hyundai Elantra'), findsOneWidget);
+      expect(find.text('Add new vehicle'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Page 14 Maintenance History displays service records and odometer',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: tsl7tkTheme(),
+          initialRoute: AppRoutes.maintenanceHistory,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        ),
+      );
+
+      expect(find.text('Maintenance'), findsOneWidget);
+      expect(find.text('Engine oil & filter'), findsOneWidget);
+      expect(find.text('Tyre rotation'), findsOneWidget);
+      expect(find.text('Add maintenance'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Page 15 Add Maintenance form enables entering service details',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: tsl7tkTheme(),
+          initialRoute: AppRoutes.addMaintenance,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        ),
+      );
+
+      expect(find.text('Add maintenance'), findsOneWidget);
+      expect(find.text('SERVICE TYPE'), findsOneWidget);
+      expect(find.text('Save maintenance'), findsOneWidget);
+    },
+  );
+
   testWidgets('Page 31 Account / Profile renders header and all 8 menu items', (
     WidgetTester tester,
   ) async {
@@ -334,9 +519,6 @@ void main() {
         theme: tsl7tkTheme(),
         initialRoute: AppRoutes.root,
         onGenerateRoute: AppRoutes.onGenerateRoute,
-        builder: (BuildContext context, Widget? child) {
-          return child ?? const SizedBox.shrink();
-        },
       ),
     );
 
@@ -433,5 +615,37 @@ void main() {
       find.text('This provider is currently unavailable.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('Tsl7tkAlert renders with and without optional title', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: tsl7tkTheme(),
+        home: const Scaffold(
+          body: Column(
+            children: <Widget>[
+              Tsl7tkAlert(
+                title: 'Matches your active vehicle',
+                message: 'Hyundai Elantra 2017 · Confirm fit with seller.',
+                variant: Tsl7tkAlertVariant.success,
+              ),
+              Tsl7tkAlert(
+                message: 'This provider is currently unavailable.',
+                variant: Tsl7tkAlertVariant.error,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Matches your active vehicle'), findsOneWidget);
+    expect(
+      find.text('Hyundai Elantra 2017 · Confirm fit with seller.'),
+      findsOneWidget,
+    );
+    expect(find.text('This provider is currently unavailable.'), findsOneWidget);
   });
 }

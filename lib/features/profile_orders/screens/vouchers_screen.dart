@@ -10,10 +10,7 @@ import '../widgets/vouchers_used_tab.dart';
 
 /// Pages 34, 35, and 36: Vouchers screen with Active, Used, and Expired tabs.
 class VouchersScreen extends StatefulWidget {
-  const VouchersScreen({
-    super.key,
-    this.initialTab = VouchersTab.active,
-  });
+  const VouchersScreen({super.key, this.initialTab = VouchersTab.active});
 
   final VouchersTab initialTab;
 
@@ -171,10 +168,7 @@ class _VouchersScreenState extends State<VouchersScreen>
 }
 
 class _AddVoucherSheet extends StatefulWidget {
-  const _AddVoucherSheet({
-    required this.existingCodes,
-    required this.onApply,
-  });
+  const _AddVoucherSheet({required this.existingCodes, required this.onApply});
 
   final Set<String> existingCodes;
   final ValueChanged<String> onApply;
@@ -219,8 +213,7 @@ class _AddVoucherSheetState extends State<_AddVoucherSheet> {
           left: Tsl7tkSpacing.lg,
           right: Tsl7tkSpacing.lg,
           top: Tsl7tkSpacing.lg,
-          bottom:
-              MediaQuery.of(context).viewInsets.bottom + Tsl7tkSpacing.lg,
+          bottom: MediaQuery.of(context).viewInsets.bottom + Tsl7tkSpacing.lg,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
