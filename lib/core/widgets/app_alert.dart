@@ -10,11 +10,13 @@ class Tsl7tkAlert extends StatelessWidget {
   const Tsl7tkAlert({
     super.key,
     required this.message,
+    this.title,
     this.variant = Tsl7tkAlertVariant.info,
     this.onDismiss,
   });
 
   final String message;
+  final String? title;
   final Tsl7tkAlertVariant variant;
   final VoidCallback? onDismiss;
 
@@ -44,12 +46,27 @@ class Tsl7tkAlert extends StatelessWidget {
             ),
             const SizedBox(width: Tsl7tkSpacing.md),
             Expanded(
-              child: Text(
-                message,
-                style: Tsl7tkTypography.bodyMedium.copyWith(
-                  color: style.foregroundColor,
-                  fontWeight: FontWeight.w500,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  if (title != null) ...<Widget>[
+                    Text(
+                      title!,
+                      style: Tsl7tkTypography.labelLarge.copyWith(
+                        color: style.foregroundColor,
+                      ),
+                    ),
+                    const SizedBox(height: Tsl7tkSpacing.xs),
+                  ],
+                  Text(
+                    message,
+                    style: Tsl7tkTypography.bodyMedium.copyWith(
+                      color: style.foregroundColor,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
             ),
             if (onDismiss != null)
