@@ -8,10 +8,7 @@ enum Tsl7tkNavTab { home, mechanics, spareParts, garage, profile }
 
 /// Shared 5-item bottom navigation bar following Tsl7tk design tokens.
 class Tsl7tkBottomNav extends StatelessWidget {
-  const Tsl7tkBottomNav({
-    super.key,
-    required this.activeTab,
-  });
+  const Tsl7tkBottomNav({super.key, required this.activeTab});
 
   final Tsl7tkNavTab activeTab;
 
@@ -21,12 +18,10 @@ class Tsl7tkBottomNav extends StatelessWidget {
     }
     switch (tab) {
       case Tsl7tkNavTab.home:
-        Navigator.of(context).pushNamedAndRemoveUntil(
-          AppRoutes.spareParts,
-          (_) => false,
-        );
+        Navigator.of(context)
+            .pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
       case Tsl7tkNavTab.mechanics:
-        Navigator.of(context).pushNamed(AppRoutes.ordersHistory);
+        Navigator.of(context).pushNamed(AppRoutes.mechanics);
       case Tsl7tkNavTab.spareParts:
         Navigator.of(context).pushNamed(AppRoutes.spareParts);
       case Tsl7tkNavTab.garage:

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 
@@ -38,22 +39,19 @@ class AboutAppScreen extends StatelessWidget {
             const _AboutInfoCard(
               icon: Icons.location_on_outlined,
               title: 'Pilot area: Cairo',
-              description:
-                  'Service and delivery coverage depend on your location and the provider.',
+              description: 'Service and delivery coverage depend on your location and the provider.',
             ),
             const SizedBox(height: Tsl7tkSpacing.md),
             const _AboutInfoCard(
               icon: Icons.hub_outlined,
               title: 'A network, not a workshop',
-              description:
-                  'Tsl7tk connects you with providers. The platform does not operate workshops or hold spare-parts inventory.',
+              description: 'Tsl7tk connects you with providers. The platform does not operate workshops or hold spare-parts inventory.',
             ),
             const SizedBox(height: Tsl7tkSpacing.md),
             const _AboutInfoCard(
               icon: Icons.verified_outlined,
               title: 'Provider information',
-              description:
-                  'Providers update their availability, prices and stock. Check the latest update time before making a request.',
+              description: 'Providers update their availability, prices and stock. Check the latest update time before making a request.',
             ),
             const SizedBox(height: Tsl7tkSpacing.xl),
             Tsl7tkButton(
@@ -61,18 +59,8 @@ class AboutAppScreen extends StatelessWidget {
               variant: Tsl7tkButtonVariant.primary,
               leadingIcon: Icons.support_agent_outlined,
               isFullWidth: true,
-              onPressed: () {
-                // TODO(group-3): Navigate to Customer Support Help Center.
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Help & Support will connect when Group 3 adds Customer Support.',
-                      ),
-                    ),
-                  );
-              },
+              onPressed: () =>
+                  Navigator.of(context).pushNamed(AppRoutes.supportHelpCenter),
             ),
             const SizedBox(height: Tsl7tkSpacing.lg),
             Center(
@@ -133,11 +121,7 @@ class _AboutInfoCard extends StatelessWidget {
               color: Tsl7tkColors.infoBackground,
               borderRadius: Tsl7tkRadius.buttonBorder,
             ),
-            child: Icon(
-              icon,
-              color: Tsl7tkColors.navy,
-              size: 20,
-            ),
+            child: Icon(icon, color: Tsl7tkColors.navy, size: 20),
           ),
           const SizedBox(width: Tsl7tkSpacing.md),
           Expanded(

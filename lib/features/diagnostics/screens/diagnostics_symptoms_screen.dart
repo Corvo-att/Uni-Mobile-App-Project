@@ -151,8 +151,9 @@ class _SymptomsState extends State<DiagnosticsSymptomsScreen> {
                       ),
                     InkWell(
                       onTap: () => setState(() {
-                        if (!_picked.remove(symptoms[i]))
+                        if (!_picked.remove(symptoms[i])) {
                           _picked.add(symptoms[i]);
+                        }
                       }),
                       child: Container(
                         constraints: const BoxConstraints(

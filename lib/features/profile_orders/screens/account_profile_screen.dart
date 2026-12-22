@@ -82,21 +82,18 @@ class AccountProfileScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  
+
                   title: 'Tsl7tk Pro',
                   onTap: () =>
-                      Navigator.of(context).pushNamed(AppRoutes.proSubscription),
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.proSubscription),
                 ),
                 _ProfileMenuEntry(
                   icon: Icons.support_agent_outlined,
                   title: 'Get Help & Support',
-                  onTap: () {
-                    // TODO(group-3): Navigate to Customer Support Help Center.
-                    _showComingSoon(
-                      context,
-                      'Help & Support will connect when Group 3 adds Customer Support.',
-                    );
-                  },
+                  onTap: () =>
+                      Navigator.of(context)
+                          .pushNamed(AppRoutes.supportHelpCenter),
                 ),
                 _ProfileMenuEntry(
                   icon: Icons.info_outline_rounded,
@@ -148,7 +145,10 @@ class AccountProfileScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text('Rewards balance', style: Tsl7tkTypography.headlineMedium),
+                const Text(
+                  'Rewards balance',
+                  style: Tsl7tkTypography.headlineMedium,
+                ),
                 const SizedBox(height: Tsl7tkSpacing.sm),
                 Text(
                   '1,450 points',
@@ -196,7 +196,10 @@ class AccountProfileScreen extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text('Tsl7tk Pay', style: Tsl7tkTypography.headlineMedium),
+                const Text(
+                  'Tsl7tk Pay',
+                  style: Tsl7tkTypography.headlineMedium,
+                ),
                 const SizedBox(height: Tsl7tkSpacing.sm),
                 Text(
                   'EGP 0.00',
@@ -222,12 +225,6 @@ class AccountProfileScreen extends StatelessWidget {
         );
       },
     );
-  }
-
-  void _showComingSoon(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
   }
 }
 
@@ -351,10 +348,7 @@ class _ProfileHeaderCard extends StatelessWidget {
                       style: Tsl7tkTypography.labelLarge,
                     ),
                     SizedBox(width: Tsl7tkSpacing.sm),
-                    Text(
-                      '4321 | أ ب ج',
-                      style: Tsl7tkTypography.bodyMedium,
-                    ),
+                    Text('4321 | أ ب ج', style: Tsl7tkTypography.bodyMedium),
                   ],
                 ),
               ),

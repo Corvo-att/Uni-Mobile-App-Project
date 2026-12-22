@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/theme.dart';
-import '../../../core/widgets/widgets.dart';
 import '../models/mechanic_models.dart';
 import '../widgets/home_location_header.dart';
 import '../widgets/mechanic_list_card.dart';
@@ -85,9 +84,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: _CompactServiceTile(
                             icon: Icons.build_outlined,
                             title: 'Find a mechanic',
-                            onTap: () => Navigator.of(
-                              context,
-                            ).pushNamed(AppRoutes.mechanics),
+                            onTap: () =>
+                                Navigator.of(context)
+                                    .pushNamed(AppRoutes.mechanics),
                           ),
                         ),
                         const SizedBox(width: Tsl7tkSpacing.sm),
@@ -95,10 +94,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: _CompactServiceTile(
                             icon: Icons.settings_outlined,
                             title: 'Spare parts',
-                            onTap: () => _showInfoSnack(
-                              context,
-                              'Spare parts catalog will connect when Group 2 adds Parts.',
-                            ),
+                            onTap: () =>
+                                Navigator.of(context)
+                                    .pushNamed(AppRoutes.spareParts),
                           ),
                         ),
                         const SizedBox(width: Tsl7tkSpacing.sm),
@@ -106,10 +104,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: _CompactServiceTile(
                             icon: Icons.local_gas_station_outlined,
                             title: 'Maintenance & fuel',
-                            onTap: () => _showInfoSnack(
-                              context,
-                              'Maintenance & fuel logs will connect when Groups 3 & 6 finish.',
-                            ),
+                            onTap: () =>
+                                Navigator.of(context)
+                                    .pushNamed(AppRoutes.maintenanceHistory),
                           ),
                         ),
                       ],
@@ -165,7 +162,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       TextButton(
                         onPressed: () =>
-                            Navigator.of(context).pushNamed(AppRoutes.mechanics),
+                            Navigator.of(context)
+                                .pushNamed(AppRoutes.mechanics),
                         style: TextButton.styleFrom(
                           foregroundColor: Tsl7tkColors.darkRed,
                           minimumSize: const Size(
@@ -194,7 +192,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                   const SizedBox(height: Tsl7tkSpacing.sm),
-                  ...kSampleMechanics.take(2).map(
+                  ...kSampleMechanics
+                      .take(2)
+                      .map(
                         (MechanicProfile mechanic) => Padding(
                           padding: const EdgeInsets.only(
                             bottom: Tsl7tkSpacing.md,
@@ -272,8 +272,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           color: isSelected
                               ? Tsl7tkColors.darkRed
                               : Tsl7tkColors.charcoal,
-                          fontWeight:
-                              isSelected ? FontWeight.w600 : FontWeight.w400,
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.w400,
                         ),
                       ),
                       trailing: isSelected
@@ -441,11 +442,7 @@ class _CompactServiceTile extends StatelessWidget {
                   color: Tsl7tkColors.white,
                   borderRadius: Tsl7tkRadius.buttonBorder,
                 ),
-                child: Icon(
-                  icon,
-                  color: Tsl7tkColors.navy,
-                  size: 22,
-                ),
+                child: Icon(icon, color: Tsl7tkColors.navy, size: 22),
               ),
               const SizedBox(height: Tsl7tkSpacing.md),
               Text(
@@ -518,11 +515,7 @@ class _AiSupportCard extends StatelessWidget {
                   color: Tsl7tkColors.infoBackground,
                   borderRadius: Tsl7tkRadius.buttonBorder,
                 ),
-                child: Icon(
-                  icon,
-                  color: Tsl7tkColors.navy,
-                  size: 22,
-                ),
+                child: Icon(icon, color: Tsl7tkColors.navy, size: 22),
               ),
               const SizedBox(height: Tsl7tkSpacing.md),
               Text(

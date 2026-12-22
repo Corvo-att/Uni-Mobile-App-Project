@@ -144,10 +144,7 @@ class SettingsScreen extends StatelessWidget {
           shape: const RoundedRectangleBorder(
             borderRadius: Tsl7tkRadius.cardBorder,
           ),
-          title: const Text(
-            'Logout',
-            style: Tsl7tkTypography.headlineMedium,
-          ),
+          title: const Text('Logout', style: Tsl7tkTypography.headlineMedium),
           content: const Text(
             'Are you sure you want to logout?',
             style: Tsl7tkTypography.bodyMedium,
@@ -158,7 +155,10 @@ class SettingsScreen extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 backgroundColor: Tsl7tkColors.white,
                 foregroundColor: Tsl7tkColors.charcoal,
-                side: const BorderSide(color: Tsl7tkColors.chipBorder, width: 1.5),
+                side: const BorderSide(
+                  color: Tsl7tkColors.chipBorder,
+                  width: 1.5,
+                ),
                 shape: const RoundedRectangleBorder(
                   borderRadius: Tsl7tkRadius.buttonBorder,
                 ),
@@ -174,10 +174,9 @@ class SettingsScreen extends StatelessWidget {
               variant: Tsl7tkButtonVariant.accent,
               onPressed: () {
                 Navigator.of(dialogContext).pop();
-                // TODO(group-4): Trigger full Log Out Confirmation / Auth reset.
-                _showNavigationNote(
-                  context,
-                  'Signed out preview — Group 4 will connect the Login flow.',
+                Navigator.of(context).pushNamedAndRemoveUntil(
+                  AppRoutes.login,
+                  (Route<dynamic> route) => false,
                 );
               },
             ),
@@ -185,12 +184,6 @@ class SettingsScreen extends StatelessWidget {
         );
       },
     );
-  }
-
-  void _showNavigationNote(BuildContext context, String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
   }
 }
 

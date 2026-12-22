@@ -2,8 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/app_settings/app_settings.dart';
 import '../../features/auth_home_mechanics/auth_home_mechanics.dart';
+import '../../features/diagnostics/screens/diagnostics_assessment_screen.dart';
+import '../../features/diagnostics/screens/diagnostics_chat_screen.dart';
+import '../../features/diagnostics/screens/diagnostics_symptoms_screen.dart';
+import '../../features/maintenance/screens/update_mileage_screen.dart';
 import '../../features/profile_orders/profile_orders.dart';
 import '../../features/spare_parts_garage/spare_parts_garage.dart';
+import '../../features/support/screens/help_center_screen.dart';
+import '../../features/support/screens/support_chat_screen.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
 
@@ -48,6 +54,13 @@ class AppRoutes {
   static const String vouchersExpired = '/vouchers/expired';
   static const String ordersHistory = '/orders';
   static const String aboutApp = '/about';
+  // Group 3: Maintenance, Support & Diagnostics
+  static const String updateMileage = '/maintenance/mileage';
+  static const String supportHelpCenter = '/support';
+  static const String supportChat = '/support/chat';
+  static const String diagnosticsSymptoms = '/diagnostics';
+  static const String diagnosticsChat = '/diagnostics/chat';
+  static const String diagnosticsAssessment = '/diagnostics/assessment';
 
   /// Simple screens that don't require route arguments.
   static Map<String, WidgetBuilder> routes = <String, WidgetBuilder>{
@@ -77,6 +90,17 @@ class AppRoutes {
         const VouchersScreen(initialTab: VouchersTab.expired),
     ordersHistory: (context) => const OrdersHistoryScreen(),
     aboutApp: (context) => const AboutAppScreen(),
+
+    maintenanceHistory: (context) =>
+        MaintenanceHistoryScreen(vehicle: defaultGarageVehicles.first),
+    addMaintenance: (context) =>
+        AddMaintenanceScreen(vehicle: defaultGarageVehicles.first),
+    updateMileage: (context) => const UpdateMileageScreen(),
+    supportHelpCenter: (context) => const HelpCenterScreen(),
+    supportChat: (context) => const SupportChatScreen(),
+    diagnosticsSymptoms: (context) => const DiagnosticsSymptomsScreen(),
+    diagnosticsChat: (context) => const DiagnosticsChatScreen(),
+    diagnosticsAssessment: (context) => const DiagnosticsAssessmentScreen(),
   };
 
   /// Handles routes that accept arguments, falls back to [routes], and
@@ -124,8 +148,8 @@ class AppRoutes {
       case AppRoutes.orderDeliveryDetails:
         final SparePartOrderDraft draft =
             settings.arguments is SparePartOrderDraft
-                ? settings.arguments! as SparePartOrderDraft
-                : SparePartOrderDraft(part: defaultSpareParts.first);
+            ? settings.arguments! as SparePartOrderDraft
+            : SparePartOrderDraft(part: defaultSpareParts.first);
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => OrderDeliveryDetailsScreen(draft: draft),
@@ -134,8 +158,8 @@ class AppRoutes {
       case AppRoutes.checkout:
         final SparePartOrderDraft draft =
             settings.arguments is SparePartOrderDraft
-                ? settings.arguments! as SparePartOrderDraft
-                : SparePartOrderDraft(part: defaultSpareParts.first);
+            ? settings.arguments! as SparePartOrderDraft
+            : SparePartOrderDraft(part: defaultSpareParts.first);
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => CheckoutScreen(draft: draft),
@@ -144,8 +168,8 @@ class AppRoutes {
       case AppRoutes.orderPlaced:
         final SparePartOrderDraft draft =
             settings.arguments is SparePartOrderDraft
-                ? settings.arguments! as SparePartOrderDraft
-                : SparePartOrderDraft(part: defaultSpareParts.first);
+            ? settings.arguments! as SparePartOrderDraft
+            : SparePartOrderDraft(part: defaultSpareParts.first);
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => OrderPlacedScreen(draft: draft),
@@ -180,10 +204,7 @@ class AppRoutes {
 
     final WidgetBuilder? builder = routes[settings.name];
     if (builder != null) {
-      return MaterialPageRoute<void>(
-        settings: settings,
-        builder: builder,
-      );
+      return MaterialPageRoute<void>(settings: settings, builder: builder);
     }
 
     return MaterialPageRoute<void>(
@@ -211,9 +232,9 @@ class _UnknownRouteScreen extends StatelessWidget {
             description:
                 'No screen is registered for "${routeName ?? 'unknown'}".',
             primaryActionLabel: 'Go to Home',
-            onPrimaryAction: () => Navigator.of(
-              context,
-            ).pushNamedAndRemoveUntil(AppRoutes.home, (_) => false),
+            onPrimaryAction: () =>
+                Navigator.of(context)
+                    .pushNamedAndRemoveUntil(AppRoutes.home, (_) => false),
           ),
         ),
       ),
