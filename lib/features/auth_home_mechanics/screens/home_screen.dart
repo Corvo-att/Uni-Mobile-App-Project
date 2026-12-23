@@ -128,10 +128,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             icon: Icons.monitor_heart_outlined,
                             title: 'Car diagnostics',
                             subtitle: 'Check symptoms with DSS',
-                            onTap: () => _showInfoSnack(
-                              context,
-                              'Driver Diagnostics will connect when Group 3 adds DSS.',
-                            ),
+                            onTap: () =>
+                                Navigator.of(context)
+                                    .pushNamed(AppRoutes.diagnosticsSymptoms),
                           ),
                         ),
                         const SizedBox(width: Tsl7tkSpacing.md),
@@ -140,10 +139,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             icon: Icons.chat_bubble_outline_rounded,
                             title: 'AI customer support',
                             subtitle: 'Orders, delivery & app help',
-                            onTap: () => _showInfoSnack(
-                              context,
-                              'AI Customer Support will connect when Group 3 adds Support.',
-                            ),
+                            onTap: () =>
+                                Navigator.of(context)
+                                    .pushNamed(AppRoutes.supportHelpCenter),
                           ),
                         ),
                       ],
