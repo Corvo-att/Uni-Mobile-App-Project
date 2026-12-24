@@ -78,16 +78,14 @@ class Tsl7tkBottomNav extends StatelessWidget {
 
     switch (index) {
       case 0:
-        Navigator.of(context).pushNamedAndRemoveUntil(
-          AppRoutes.home,
-          (_) => false,
-        );
+        Navigator.of(context)
+            .pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
       case 1:
         Navigator.of(context).pushNamed(AppRoutes.mechanics);
       case 2:
         Navigator.of(context).pushNamed(AppRoutes.ordersHistory);
       case 3:
-        Navigator.of(context).pushNamed(AppRoutes.switchVehicle);
+        Navigator.of(context).pushNamed(AppRoutes.maintenanceHistory);
       case 4:
         Navigator.of(context).pushNamed(AppRoutes.profile);
     }
