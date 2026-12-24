@@ -19,7 +19,6 @@ class _LanguageScreenState extends State<LanguageScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: const Tsl7tkAppBar(title: 'Language'),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,
@@ -81,7 +80,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
             Text(
               'Arabic uses a right-to-left layout. Your account details will stay the same.',
               style: Tsl7tkTypography.bodySmall.copyWith(
-                color: Tsl7tkColors.gray,
+                color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
               ),
             ),
             ],

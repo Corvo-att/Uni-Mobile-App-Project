@@ -90,17 +90,9 @@ class AppRoutes {
         const VouchersScreen(initialTab: VouchersTab.expired),
     ordersHistory: (context) => const OrdersHistoryScreen(),
     aboutApp: (context) => const AboutAppScreen(),
-
-    maintenanceHistory: (context) =>
-        MaintenanceHistoryScreen(vehicle: defaultGarageVehicles.first),
-    addMaintenance: (context) =>
-        AddMaintenanceScreen(vehicle: defaultGarageVehicles.first),
-    updateMileage: (context) => const UpdateMileageScreen(),
     supportHelpCenter: (context) => const HelpCenterScreen(),
     supportChat: (context) => const SupportChatScreen(),
     diagnosticsSymptoms: (context) => const DiagnosticsSymptomsScreen(),
-    diagnosticsChat: (context) => const DiagnosticsChatScreen(),
-    diagnosticsAssessment: (context) => const DiagnosticsAssessmentScreen(),
   };
 
   /// Handles routes that accept arguments, falls back to [routes], and
@@ -191,6 +183,44 @@ class AppRoutes {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => AddMaintenanceScreen(vehicle: vehicle),
+        );
+      case AppRoutes.updateMileage:
+        final Object? args = settings.arguments;
+        if (args is GarageVehicle) {
+          return MaterialPageRoute<Object?>(
+            settings: settings,
+            builder: (_) => UpdateMileageScreen(
+              initialMileage: args.odometerKm,
+              vehicleName: args.name,
+            ),
+          );
+        }
+        if (args is int) {
+          return MaterialPageRoute<Object?>(
+            settings: settings,
+            builder: (_) => UpdateMileageScreen(initialMileage: args),
+          );
+        }
+        return MaterialPageRoute<Object?>(
+          settings: settings,
+          builder: (_) => const UpdateMileageScreen(),
+        );
+      case AppRoutes.diagnosticsChat:
+        final List<String> symptoms = settings.arguments is List<String>
+            ? settings.arguments! as List<String>
+            : const <String>[];
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => DiagnosticsChatScreen(selectedSymptoms: symptoms),
+        );
+      case AppRoutes.diagnosticsAssessment:
+        final List<String> symptoms = settings.arguments is List<String>
+            ? settings.arguments! as List<String>
+            : const <String>[];
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) =>
+              DiagnosticsAssessmentScreen(selectedSymptoms: symptoms),
         );
       case AppRoutes.vouchers:
         final VouchersTab initialTab = settings.arguments is VouchersTab

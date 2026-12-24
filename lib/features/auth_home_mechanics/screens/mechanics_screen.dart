@@ -6,7 +6,6 @@ import '../../../core/widgets/widgets.dart';
 import '../models/mechanic_models.dart';
 import '../widgets/home_location_header.dart';
 import '../widgets/mechanic_list_card.dart';
-import '../widgets/tsl7tk_bottom_nav.dart';
 
 enum _MechanicSortMode { closest, highestRated, lowestPrice }
 
@@ -101,7 +100,9 @@ class _MechanicsScreenState extends State<MechanicsScreen> {
 
     return Scaffold(
       backgroundColor: Tsl7tkColors.lightGray,
-      bottomNavigationBar: const Tsl7tkBottomNav(currentIndex: 1),
+      bottomNavigationBar: const Tsl7tkBottomNav(
+        activeTab: Tsl7tkNavTab.mechanics,
+      ),
       body: Column(
         children: <Widget>[
           HomeLocationHeader(

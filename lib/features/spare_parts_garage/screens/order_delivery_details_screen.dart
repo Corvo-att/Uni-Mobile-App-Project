@@ -85,7 +85,6 @@ class _OrderDeliveryDetailsScreenState
     final SparePartItem part = widget.draft.part;
 
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: Tsl7tkAppBar(
         title: 'Order part',
         actions: <Widget>[
@@ -104,7 +103,7 @@ class _OrderDeliveryDetailsScreenState
             child: Text(
               'Help',
               style: Tsl7tkTypography.labelLarge.copyWith(
-                color: Tsl7tkColors.navy,
+                color: Tsl7tkColors.white,
               ),
             ),
           ),
@@ -221,7 +220,7 @@ class _OrderDeliveryDetailsScreenState
                                     style: Tsl7tkTypography.bodySmall.copyWith(
                                       color: selected
                                           ? Tsl7tkColors.navyTint90
-                                          : Tsl7tkColors.gray,
+                                          : Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                                     ),
                                   ),
                                 ],
@@ -285,7 +284,7 @@ class _OrderDeliveryDetailsScreenState
                   Text(
                     'Delivery timing and fee are confirmed by the seller. No payment is taken when you submit.',
                     style: Tsl7tkTypography.bodySmall.copyWith(
-                      color: Tsl7tkColors.gray,
+                      color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                     ),
                   ),
                 ],
@@ -418,7 +417,7 @@ class _OrderPartSummaryCard extends StatelessWidget {
                     Text(
                       'Part no. ${part.partNumber}',
                       style: Tsl7tkTypography.bodySmall.copyWith(
-                        color: Tsl7tkColors.gray,
+                        color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                       ),
                     ),
                     const SizedBox(height: Tsl7tkSpacing.xs),
@@ -441,7 +440,7 @@ class _OrderPartSummaryCard extends StatelessWidget {
               Text(
                 'In stock · ${part.updatedAgo}',
                 style: Tsl7tkTypography.bodySmall.copyWith(
-                  color: Tsl7tkColors.gray,
+                  color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                 ),
               ),
               Container(

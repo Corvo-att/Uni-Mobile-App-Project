@@ -6,15 +6,22 @@ import '../../../core/widgets/widgets.dart';
 
 /// Update mileage: the driver's current odometer reading and service progress.
 class UpdateMileageScreen extends StatefulWidget {
-  const UpdateMileageScreen({super.key});
+  const UpdateMileageScreen({
+    super.key,
+    this.initialMileage = 41300,
+    this.vehicleName = 'Toyota Corolla',
+  });
+
+  final int initialMileage;
+  final String vehicleName;
 
   @override
   State<UpdateMileageScreen> createState() => _UpdateMileageState();
 }
 
 class _UpdateMileageState extends State<UpdateMileageScreen> {
-  static const int _current = 41300;
-  static const int _next = 45000;
+  int get _current => widget.initialMileage;
+  int get _next => ((widget.initialMileage ~/ 5000) + 1) * 5000;
   static const List<String> _months = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', //
     'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
@@ -69,9 +76,21 @@ class _UpdateMileageState extends State<UpdateMileageScreen> {
   void _save() {
     FocusScope.of(context).unfocus();
     final bool ok = _form.currentState?.validate() ?? false;
+    if (!ok) {
+      setState(() {
+        _mode = AutovalidateMode.onUserInteraction;
+        _saved = null;
+      });
+      return;
+    }
+    final int newMileage = int.parse(_mileage.text.replaceAll(',', '').trim());
+    if (Navigator.of(context).canPop()) {
+      Navigator.of(context).pop(newMileage);
+      return;
+    }
     setState(() {
       _mode = AutovalidateMode.onUserInteraction;
-      _saved = ok ? int.parse(_mileage.text.replaceAll(',', '').trim()) : null;
+      _saved = newMileage;
     });
   }
 

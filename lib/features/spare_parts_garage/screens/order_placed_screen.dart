@@ -4,7 +4,6 @@ import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../models/spare_parts_garage_models.dart';
-import '../widgets/tsl7tk_bottom_nav.dart';
 
 /// Page 12: Order Placed / Order Status screen.
 class OrderPlacedScreen extends StatelessWidget {
@@ -20,7 +19,6 @@ class OrderPlacedScreen extends StatelessWidget {
     final SparePartItem part = draft.part;
 
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: Tsl7tkAppBar(
         title: 'Your order',
         actions: <Widget>[
@@ -39,7 +37,7 @@ class OrderPlacedScreen extends StatelessWidget {
             child: Text(
               'Help',
               style: Tsl7tkTypography.labelLarge.copyWith(
-                color: Tsl7tkColors.navy,
+                color: Tsl7tkColors.white,
               ),
             ),
           ),
@@ -88,7 +86,7 @@ class OrderPlacedScreen extends StatelessWidget {
               isFullWidth: true,
               onPressed: () => Navigator.of(context).pushNamedAndRemoveUntil(
                 AppRoutes.spareParts,
-                (_) => false,
+                ModalRoute.withName(AppRoutes.home),
               ),
             ),
             const SizedBox(height: Tsl7tkSpacing.sm),
@@ -96,7 +94,7 @@ class OrderPlacedScreen extends StatelessWidget {
               child: Text(
                 'Your order status will update here.',
                 style: Tsl7tkTypography.bodySmall.copyWith(
-                  color: Tsl7tkColors.gray,
+                  color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                 ),
               ),
             ),
@@ -326,7 +324,7 @@ class _ProgressStepRow extends StatelessWidget {
                   Text(
                     subtitle,
                     style: Tsl7tkTypography.bodySmall.copyWith(
-                      color: Tsl7tkColors.gray,
+                      color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                     ),
                   ),
                 ],
@@ -402,7 +400,7 @@ class _OrderedPartSummaryCard extends StatelessWidget {
                     Text(
                       'Part no. ${part.partNumber}',
                       style: Tsl7tkTypography.bodySmall.copyWith(
-                        color: Tsl7tkColors.gray,
+                        color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                       ),
                     ),
                     const SizedBox(height: Tsl7tkSpacing.xs),
@@ -425,7 +423,7 @@ class _OrderedPartSummaryCard extends StatelessWidget {
               Text(
                 'For Hyundai Elantra 2017',
                 style: Tsl7tkTypography.bodySmall.copyWith(
-                  color: Tsl7tkColors.gray,
+                  color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                 ),
               ),
               Text(
@@ -476,7 +474,7 @@ class _DeliverySummaryCard extends StatelessWidget {
             Text(
               draft.orderNotes,
               style: Tsl7tkTypography.bodySmall.copyWith(
-                color: Tsl7tkColors.gray,
+                color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
               ),
             ),
           ],

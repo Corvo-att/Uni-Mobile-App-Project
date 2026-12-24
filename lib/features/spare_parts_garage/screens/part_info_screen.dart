@@ -33,7 +33,6 @@ class _PartInfoScreenState extends State<PartInfoScreen> {
     final SparePartItem part = widget.part;
 
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: Tsl7tkAppBar(
         title: 'Part details',
         actions: <Widget>[
@@ -51,7 +50,7 @@ class _PartInfoScreenState extends State<PartInfoScreen> {
               _isFavorite
                   ? Icons.favorite_rounded
                   : Icons.favorite_border_rounded,
-              color: _isFavorite ? Tsl7tkColors.darkRed : Tsl7tkColors.navy,
+              color: Tsl7tkColors.white,
             ),
           ),
           IconButton(
@@ -59,7 +58,7 @@ class _PartInfoScreenState extends State<PartInfoScreen> {
             tooltip: 'Share',
             icon: const Icon(
               Icons.share_outlined,
-              color: Tsl7tkColors.navy,
+              color: Tsl7tkColors.white,
             ),
           ),
         ],
@@ -131,7 +130,7 @@ class _PartInfoScreenState extends State<PartInfoScreen> {
                         Text(
                           'Stock & price ${part.updatedAgo.toLowerCase()}',
                           style: Tsl7tkTypography.bodySmall.copyWith(
-                            color: Tsl7tkColors.gray,
+                            color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                           ),
                         ),
                         const SizedBox(height: Tsl7tkSpacing.lg),
@@ -532,7 +531,7 @@ class _SellerInfoCard extends StatelessWidget {
           Text(
             '${part.sellerAddress} · ${part.sellerHours}',
             style: Tsl7tkTypography.bodySmall.copyWith(
-              color: Tsl7tkColors.gray,
+              color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
             ),
           ),
           const SizedBox(height: Tsl7tkSpacing.md),
@@ -604,7 +603,7 @@ class _PartInfoBottomBar extends StatelessWidget {
             Text(
               'No payment now · Seller confirmation required',
               style: Tsl7tkTypography.bodySmall.copyWith(
-                color: Tsl7tkColors.gray,
+                color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
               ),
             ),
           ],

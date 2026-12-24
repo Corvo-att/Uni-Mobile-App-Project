@@ -10,4 +10,3 @@ export 'widgets/auth_role_toggle.dart';
 export 'widgets/auth_social_buttons.dart';
 export 'widgets/home_location_header.dart';
 export 'widgets/mechanic_list_card.dart';
-export 'widgets/tsl7tk_bottom_nav.dart';

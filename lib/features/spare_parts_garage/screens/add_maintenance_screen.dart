@@ -82,8 +82,7 @@ class _AddMaintenanceScreenState extends State<AddMaintenanceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
-      appBar: const Tsl7tkAppBar(title: 'MY GARAGE'),
+      appBar: const Tsl7tkAppBar(title: 'My garage'),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,
         child: Column(
@@ -125,7 +124,7 @@ class _AddMaintenanceScreenState extends State<AddMaintenanceScreen> {
                         Text(
                           widget.vehicle.shortSubtitle,
                           style: Tsl7tkTypography.bodySmall.copyWith(
-                            color: Tsl7tkColors.gray,
+                            color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                           ),
                         ),
                       ],

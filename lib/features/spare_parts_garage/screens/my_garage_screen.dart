@@ -5,7 +5,6 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../models/spare_parts_garage_models.dart';
 import '../widgets/garage_vehicle_card.dart';
-import '../widgets/tsl7tk_bottom_nav.dart';
 
 /// Page 13: My Garage vehicle management screen.
 class MyGarageScreen extends StatefulWidget {
@@ -34,9 +33,8 @@ class _MyGarageScreenState extends State<MyGarageScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: const Tsl7tkAppBar(
-        title: 'MY GARAGE',
+        title: 'My garage',
         showBackButton: false,
       ),
       body: SingleChildScrollView(
@@ -86,7 +84,7 @@ class _MyGarageScreenState extends State<MyGarageScreen> {
               child: Text(
                 'Add another car anytime using the same quick vehicle setup.',
                 style: Tsl7tkTypography.bodySmall.copyWith(
-                  color: Tsl7tkColors.gray,
+                  color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                 ),
               ),
             ),
@@ -103,7 +101,7 @@ class _MyGarageScreenState extends State<MyGarageScreen> {
                 Text(
                   'Your vehicle data is encrypted & secured',
                   style: Tsl7tkTypography.bodySmall.copyWith(
-                    color: Tsl7tkColors.gray,
+                    color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                   ),
                 ),
               ],

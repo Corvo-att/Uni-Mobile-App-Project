@@ -12,6 +12,9 @@ class AccountProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const Tsl7tkAppBar(title: 'Profile', showBackButton: false),
+      bottomNavigationBar: const Tsl7tkBottomNav(
+        activeTab: Tsl7tkNavTab.profile,
+      ),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,
         child: Column(

@@ -21,7 +21,6 @@ class _ProSubscriptionScreenState extends State<ProSubscriptionScreen> {
         : 'EGP 0.00 due today · then EGP 149/month';
 
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: const Tsl7tkAppBar(title: 'Tsl7tk Pro'),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,
@@ -32,11 +31,7 @@ class _ProSubscriptionScreenState extends State<ProSubscriptionScreen> {
             Container(
               clipBehavior: Clip.antiAlias,
               decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: <Color>[Tsl7tkColors.navy, Tsl7tkColors.navyDark1],
-                ),
+                color: Tsl7tkColors.navy,
                 borderRadius: Tsl7tkRadius.cardBorder,
               ),
               child: Stack(
@@ -265,7 +260,7 @@ class _ProSubscriptionScreenState extends State<ProSubscriptionScreen> {
               'No payment is charged during your 2-month free trial. Cancel anytime before renewal.',
               textAlign: TextAlign.center,
               style: Tsl7tkTypography.bodySmall.copyWith(
-                color: Tsl7tkColors.gray,
+                color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
               ),
             ),
           ],
@@ -336,7 +331,7 @@ class _ProBenefitRow extends StatelessWidget {
               Text(
                 subtitle,
                 style: Tsl7tkTypography.bodySmall.copyWith(
-                  color: Tsl7tkColors.gray,
+                  color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                 ),
               ),
             ],
@@ -428,7 +423,7 @@ class _PlanOptionCard extends StatelessWidget {
             Text(
               period,
               style: Tsl7tkTypography.bodySmall.copyWith(
-                color: Tsl7tkColors.gray,
+                color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
               ),
             ),
           ],

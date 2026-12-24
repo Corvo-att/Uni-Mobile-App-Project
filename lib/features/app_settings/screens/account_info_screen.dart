@@ -29,7 +29,6 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: const Tsl7tkAppBar(title: 'Account info'),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,
@@ -87,7 +86,7 @@ class _AccountInfoScreenState extends State<AccountInfoScreen> {
               Text(
                 'Changes to contact details may require verification.',
                 style: Tsl7tkTypography.bodySmall.copyWith(
-                  color: Tsl7tkColors.gray,
+                  color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                 ),
               ),
             ],
