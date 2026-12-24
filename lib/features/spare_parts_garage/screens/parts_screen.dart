@@ -5,7 +5,6 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../models/spare_parts_garage_models.dart';
 import '../widgets/spare_part_card.dart';
-import '../widgets/tsl7tk_bottom_nav.dart';
 
 enum _PartsSortOption {
   nearest('Nearest'),

@@ -64,7 +64,7 @@ class SparePartCard extends StatelessWidget {
                     Text(
                       part.compatibility,
                       style: Tsl7tkTypography.bodySmall.copyWith(
-                        color: Tsl7tkColors.gray,
+                        color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                       ),
                     ),
                     const SizedBox(height: Tsl7tkSpacing.sm),
@@ -125,7 +125,7 @@ class SparePartCard extends StatelessWidget {
                 child: Text(
                   part.updatedAgo,
                   style: Tsl7tkTypography.bodySmall.copyWith(
-                    color: Tsl7tkColors.gray,
+                    color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                   ),
                 ),
               ),

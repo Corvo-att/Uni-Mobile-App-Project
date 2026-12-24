@@ -46,7 +46,7 @@ ThemeData tsl7tkTheme() {
   return ThemeData(
     useMaterial3: true,
     colorScheme: colorScheme,
-    scaffoldBackgroundColor: Tsl7tkColors.white,
+    scaffoldBackgroundColor: Tsl7tkColors.lightGray,
     textTheme: const TextTheme(
       displayMedium: Tsl7tkTypography.display,
       headlineLarge: Tsl7tkTypography.headlineLarge,
@@ -59,17 +59,16 @@ ThemeData tsl7tkTheme() {
       labelSmall: Tsl7tkTypography.labelSmall,
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: Tsl7tkColors.white,
-      foregroundColor: Tsl7tkColors.charcoal,
+      backgroundColor: Tsl7tkColors.navy,
+      foregroundColor: Tsl7tkColors.white,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
       titleTextStyle: Tsl7tkTypography.headlineMedium.copyWith(
-        color: Tsl7tkColors.charcoal,
-        fontWeight: FontWeight.w700,
+        color: Tsl7tkColors.white,
       ),
       iconTheme: const IconThemeData(
-        color: Tsl7tkColors.charcoal,
+        color: Tsl7tkColors.white,
         size: Tsl7tkSizes.iconSize,
       ),
     ),

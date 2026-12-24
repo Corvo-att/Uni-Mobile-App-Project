@@ -31,7 +31,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: const Tsl7tkAppBar(title: 'Vehicle details'),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,

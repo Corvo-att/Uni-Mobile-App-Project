@@ -40,7 +40,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final SparePartOrderDraft draft = _currentDraft;
 
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: const Tsl7tkAppBar(title: 'Checkout'),
       body: Column(
         children: <Widget>[
@@ -211,14 +210,14 @@ class _CheckoutAddressCard extends StatelessWidget {
                             ? draft.part.sellerAddress
                             : '${draft.streetBuilding}, ${draft.floorApartment}',
                         style: Tsl7tkTypography.bodySmall.copyWith(
-                          color: Tsl7tkColors.gray,
+                          color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         'Mobile number: ${draft.mobileNumber}',
                         style: Tsl7tkTypography.bodySmall.copyWith(
-                          color: Tsl7tkColors.gray,
+                          color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                         ),
                       ),
                     ],
@@ -292,7 +291,7 @@ class _PaymentOptionsCard extends StatelessWidget {
                   child: Text(
                     'Protected by PCI Data Security Standard',
                     style: Tsl7tkTypography.bodySmall.copyWith(
-                      color: Tsl7tkColors.gray,
+                      color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                     ),
                   ),
                 ),

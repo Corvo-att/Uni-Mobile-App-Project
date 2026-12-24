@@ -49,8 +49,7 @@ class _MaintenanceHistoryScreenState extends State<MaintenanceHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
-      appBar: const Tsl7tkAppBar(title: 'MY GARAGE'),
+      appBar: const Tsl7tkAppBar(title: 'My garage'),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,
         child: Column(
@@ -74,8 +73,10 @@ class _MaintenanceHistoryScreenState extends State<MaintenanceHistoryScreen> {
             _OdometerCard(
               odometerKm: _currentVehicle.odometerKm,
               onUpdateOdometer: () async {
-                final Object? result = await Navigator.of(context)
-                    .pushNamed(AppRoutes.vehicleDetails);
+                final Object? result = await Navigator.of(context).pushNamed(
+                  AppRoutes.updateMileage,
+                  arguments: _currentVehicle,
+                );
                 if (result is int && mounted) {
                   setState(() {
                     _currentVehicle = GarageVehicle(
@@ -167,49 +168,52 @@ class _VehicleSelectorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: Tsl7tkSpacing.cardPadding,
-      decoration: BoxDecoration(
-        color: Tsl7tkColors.lightGray,
+    return Material(
+      color: Tsl7tkColors.lightGray,
+      borderRadius: Tsl7tkRadius.cardBorder,
+      child: InkWell(
+        onTap: onTap,
         borderRadius: Tsl7tkRadius.cardBorder,
-        border: Border.all(color: Tsl7tkColors.chipBorder),
-      ),
-      child: Row(
-        children: <Widget>[
-          const Icon(
-            Icons.directions_car_outlined,
-            color: Tsl7tkColors.navy,
-            size: 24,
+        child: Container(
+          padding: Tsl7tkSpacing.cardPadding,
+          decoration: BoxDecoration(
+            borderRadius: Tsl7tkRadius.cardBorder,
+            border: Border.all(color: Tsl7tkColors.chipBorder),
           ),
-          const SizedBox(width: Tsl7tkSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  vehicle.name,
-                  style: Tsl7tkTypography.title.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+          child: Row(
+            children: <Widget>[
+              const Icon(
+                Icons.directions_car_outlined,
+                color: Tsl7tkColors.navy,
+                size: 24,
+              ),
+              const SizedBox(width: Tsl7tkSpacing.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      vehicle.name,
+                      style: Tsl7tkTypography.title.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      vehicle.shortSubtitle,
+                      style: Tsl7tkTypography.bodySmall.copyWith(
+                        color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  vehicle.shortSubtitle,
-                  style: Tsl7tkTypography.bodySmall.copyWith(
-                    color: Tsl7tkColors.gray,
-                  ),
-                ),
-              ],
-            ),
+              ),
+              const Icon(
+                Icons.keyboard_arrow_down_rounded,
+                color: Tsl7tkColors.navy,
+              ),
+            ],
           ),
-          IconButton(
-            onPressed: onTap,
-            tooltip: 'Switch vehicle',
-            icon: const Icon(
-              Icons.keyboard_arrow_down_rounded,
-              color: Tsl7tkColors.navy,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -325,7 +329,7 @@ class _MaintenanceRecordCard extends StatelessWidget {
           Text(
             '${record.dateLabel} · ${formatWithCommas(record.odometerKm)} km',
             style: Tsl7tkTypography.bodySmall.copyWith(
-              color: Tsl7tkColors.gray,
+              color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
             ),
           ),
           const SizedBox(height: 2),
@@ -340,7 +344,7 @@ class _MaintenanceRecordCard extends StatelessWidget {
             Text(
               record.notes!,
               style: Tsl7tkTypography.bodySmall.copyWith(
-                color: Tsl7tkColors.gray,
+                color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
               ),
             ),
           ],

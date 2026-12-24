@@ -11,7 +11,6 @@ class SavedAddressesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: const Tsl7tkAppBar(title: 'Saved addresses'),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,
@@ -58,7 +57,7 @@ class SavedAddressesScreen extends StatelessWidget {
             Text(
               'Service availability is confirmed for each address. The first release pilots Cairo.',
               style: Tsl7tkTypography.bodySmall.copyWith(
-                color: Tsl7tkColors.gray,
+                color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
               ),
             ),
           ],

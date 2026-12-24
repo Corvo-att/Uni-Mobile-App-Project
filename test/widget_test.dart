@@ -105,12 +105,32 @@ void main() {
     await tester.pumpAndSettle();
 
     // Page 6: Mechanics Page
-    expect(find.text('Mechanics'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(Tsl7tkBottomNav),
+        matching: find.text('Mechanics'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Auto Care Center'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('El Nasr Auto Service'),
+      200,
+      scrollable: find.byWidgetPredicate(
+        (Widget w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      ),
+    );
     expect(find.text('El Nasr Auto Service'), findsOneWidget);
 
     // Filter Open now hides closed mechanic (Heliopolis Quick Fix)
     await tester.tap(find.text('Open now'));
+    await tester.pumpAndSettle();
+    await tester.drag(
+      find.byWidgetPredicate(
+        (Widget w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      ),
+      const Offset(0, 400),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Auto Care Center'), findsOneWidget);
 
@@ -147,7 +167,9 @@ void main() {
     expect(find.text('Find the right fit for your car.'), findsOneWidget);
     expect(find.text('Front brake pads'), findsOneWidget);
 
-    final Finder listScrollable = find.byType(Scrollable).last;
+    final Finder listScrollable = find.byWidgetPredicate(
+      (Widget w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+    );
     await tester.scrollUntilVisible(
       find.text('Engine oil filter'),
       200,
@@ -281,7 +303,7 @@ void main() {
         ),
       );
 
-      expect(find.text('MY GARAGE'), findsOneWidget);
+      expect(find.text('My garage'), findsOneWidget);
       expect(find.text('Toyota Corolla'), findsOneWidget);
       expect(find.text('Hyundai Elantra'), findsOneWidget);
       expect(find.text('Add new vehicle'), findsOneWidget);
@@ -328,7 +350,20 @@ void main() {
   ) async {
     await tester.pumpWidget(_buildAtRoute(AppRoutes.profile));
 
-    expect(find.text('Profile'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(Tsl7tkAppBar),
+        matching: find.text('Profile'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(Tsl7tkBottomNav),
+        matching: find.text('Profile'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Mohamed Ahmed'), findsOneWidget);
     expect(find.text('New Cairo, Egypt'), findsOneWidget);
     expect(find.text('Toyota Corolla (2022)'), findsOneWidget);
@@ -647,5 +682,154 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('This provider is currently unavailable.'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Unified Tsl7tkBottomNav navigates between tabs including Profile escape',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(_buildAtRoute(AppRoutes.home));
+      await tester.pumpAndSettle();
+
+      // Home -> Profile
+      await tester.tap(find.text('Profile'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mohamed Ahmed'), findsOneWidget);
+      expect(find.byType(Tsl7tkBottomNav), findsOneWidget);
+
+      // Profile -> Garage (MyGarageScreen)
+      await tester.tap(find.text('Garage'));
+      await tester.pumpAndSettle();
+      expect(find.text('My vehicles'), findsOneWidget);
+
+      // Garage -> Spare Parts
+      await tester.tap(find.text('Spare Parts'));
+      await tester.pumpAndSettle();
+      expect(find.text('Find the right fit for your car.'), findsOneWidget);
+
+      // Spare Parts -> Mechanics
+      await tester.tap(find.text('Mechanics'));
+      await tester.pumpAndSettle();
+      expect(find.text('Auto Care Center'), findsOneWidget);
+
+      // Mechanics -> Home
+      await tester.tap(find.text('Home'));
+      await tester.pumpAndSettle();
+      expect(find.text('What does your car need today?'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Diagnostics flow preserves selected symptoms across all 3 steps',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(_buildAtRoute(AppRoutes.diagnosticsSymptoms));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Step 1 of 3'), findsOneWidget);
+      await tester.tap(find.text('Check engine light'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Step 2 of 3'), findsOneWidget);
+      expect(find.textContaining('Check engine light'), findsAtLeastNWidgets(1));
+
+      // Answer all 3 follow-up questions
+      await tester.tap(find.text('When braking'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('A few days'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('No light'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('See assessment'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Step 3 of 3'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Check engine light'),
+        200,
+        scrollable: find.byWidgetPredicate(
+          (Widget w) =>
+              w is Scrollable && w.axisDirection == AxisDirection.down,
+        ),
+      );
+      expect(find.text('Symptoms you reported'), findsOneWidget);
+      expect(find.text('Check engine light'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Support Help Center navigates to Support Chat', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(_buildAtRoute(AppRoutes.supportHelpCenter));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Help center'), findsOneWidget);
+    expect(find.text('How can we help?'), findsOneWidget);
+
+    await tester.tap(find.text('Chat with support'));
+    await tester.pumpAndSettle();
+    expect(find.text('Support chat'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Maintenance History updates odometer via Update Mileage screen',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(_buildAtRoute(AppRoutes.maintenanceHistory));
+      await tester.pumpAndSettle();
+
+      expect(find.text('45,000 km'), findsOneWidget);
+
+      await tester.tap(find.text('Update'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Keep your mileage current'), findsOneWidget);
+      expect(find.text('45,000 km'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextFormField), '46000');
+      await tester.tap(find.widgetWithText(Tsl7tkButton, 'Update mileage'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Maintenance'), findsOneWidget);
+      expect(find.text('46,000 km'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Account & App Settings screens render and switch vehicle pops', (
+    WidgetTester tester,
+  ) async {
+    // Verify SwitchVehicleScreen lists vehicles and pops cleanly instead of pushing Profile
+    await tester.pumpWidget(_buildAtRoute(AppRoutes.maintenanceHistory));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Toyota Corolla'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Choose your vehicle'), findsOneWidget);
+    expect(find.text('Toyota Corolla'), findsOneWidget);
+    expect(find.text('Hyundai Elantra'), findsOneWidget);
+
+    await tester.tap(find.text('Hyundai Elantra'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Use selected vehicle'));
+    await tester.pumpAndSettle();
+
+    // Returned cleanly to MaintenanceHistoryScreen (not trapped on Profile)
+    expect(find.text('Maintenance'), findsOneWidget);
+
+    // Smoke-check remaining App Settings routes render cleanly
+    for (final String route in <String>[
+      AppRoutes.accountInfo,
+      AppRoutes.savedAddresses,
+      AppRoutes.addressDetails,
+      AppRoutes.notifications,
+      AppRoutes.language,
+      AppRoutes.country,
+      AppRoutes.proSubscription,
+    ]) {
+      await tester.pumpWidget(_buildAtRoute(route));
+      await tester.pumpAndSettle();
+      expect(find.byType(Tsl7tkAppBar), findsOneWidget, reason: route);
+    }
   });
 }

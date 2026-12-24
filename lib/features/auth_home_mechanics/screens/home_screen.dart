@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/theme.dart';
+import '../../../core/widgets/widgets.dart';
 import '../models/mechanic_models.dart';
 import '../widgets/home_location_header.dart';
 import '../widgets/mechanic_list_card.dart';
-import '../widgets/tsl7tk_bottom_nav.dart';
 
 /// Page 5: Home Page screen.
 class HomeScreen extends StatefulWidget {
@@ -30,7 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Tsl7tkColors.lightGray,
-      bottomNavigationBar: const Tsl7tkBottomNav(currentIndex: 0),
+      bottomNavigationBar: const Tsl7tkBottomNav(activeTab: Tsl7tkNavTab.home),
       body: Column(
         children: <Widget>[
           HomeLocationHeader(

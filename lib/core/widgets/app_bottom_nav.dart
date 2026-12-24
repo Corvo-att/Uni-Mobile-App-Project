@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/routing/app_routes.dart';
-import '../../../core/theme/theme.dart';
+import '../routing/app_routes.dart';
+import '../theme/theme.dart';
 
-/// Destinations in the primary Tsl7tk bottom navigation bar.
+/// Destinations in the unified Tsl7tk bottom navigation bar.
 enum Tsl7tkNavTab { home, mechanics, spareParts, garage, profile }
 
 /// Shared 5-item bottom navigation bar following Tsl7tk design tokens.
@@ -12,22 +12,35 @@ class Tsl7tkBottomNav extends StatelessWidget {
 
   final Tsl7tkNavTab activeTab;
 
+  String _routeFor(Tsl7tkNavTab tab) {
+    switch (tab) {
+      case Tsl7tkNavTab.home:
+        return AppRoutes.home;
+      case Tsl7tkNavTab.mechanics:
+        return AppRoutes.mechanics;
+      case Tsl7tkNavTab.spareParts:
+        return AppRoutes.spareParts;
+      case Tsl7tkNavTab.garage:
+        return AppRoutes.myGarage;
+      case Tsl7tkNavTab.profile:
+        return AppRoutes.profile;
+    }
+  }
+
   void _onTap(BuildContext context, Tsl7tkNavTab tab) {
     if (tab == activeTab) {
       return;
     }
-    switch (tab) {
-      case Tsl7tkNavTab.home:
-        Navigator.of(context)
-            .pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
-      case Tsl7tkNavTab.mechanics:
-        Navigator.of(context).pushNamed(AppRoutes.mechanics);
-      case Tsl7tkNavTab.spareParts:
-        Navigator.of(context).pushNamed(AppRoutes.spareParts);
-      case Tsl7tkNavTab.garage:
-        Navigator.of(context).pushNamed(AppRoutes.myGarage);
-      case Tsl7tkNavTab.profile:
-        Navigator.of(context).pushNamed(AppRoutes.profile);
+    if (tab == Tsl7tkNavTab.home) {
+      Navigator.of(context)
+          .pushNamedAndRemoveUntil(AppRoutes.home, (_) => false);
+      return;
+    }
+    final String route = _routeFor(tab);
+    if (activeTab == Tsl7tkNavTab.home) {
+      Navigator.of(context).pushNamed(route);
+    } else {
+      Navigator.of(context).pushReplacementNamed(route);
     }
   }
 
@@ -108,21 +121,23 @@ class _NavItem extends StatelessWidget {
         label: label,
         child: InkWell(
           onTap: onTap,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(icon, size: Tsl7tkSizes.iconSize, color: color),
-              const SizedBox(height: Tsl7tkSpacing.xs),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Tsl7tkTypography.labelSmall.copyWith(
-                  color: color,
-                  fontSize: 11,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: Tsl7tkSizes.minTouchTarget,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                Icon(icon, size: Tsl7tkSizes.iconSize, color: color),
+                const SizedBox(height: Tsl7tkSpacing.xs),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Tsl7tkTypography.labelSmall.copyWith(color: color),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

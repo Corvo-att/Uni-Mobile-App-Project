@@ -20,7 +20,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: const Tsl7tkAppBar(title: 'Notifications'),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,
@@ -80,7 +79,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             Text(
               'If push alerts are blocked, enable notifications in your device settings.',
               style: Tsl7tkTypography.bodySmall.copyWith(
-                color: Tsl7tkColors.gray,
+                color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
               ),
             ),
           ],
@@ -117,7 +116,7 @@ class _NotificationToggleRow extends StatelessWidget {
               Text(
                 subtitle,
                 style: Tsl7tkTypography.bodySmall.copyWith(
-                  color: Tsl7tkColors.gray,
+                  color: Tsl7tkColors.charcoal.withValues(alpha: 0.72),
                 ),
               ),
             ],

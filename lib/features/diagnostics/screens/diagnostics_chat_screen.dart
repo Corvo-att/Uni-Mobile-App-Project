@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/routing/app_routes.dart';
-import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/widgets.dart';
+import '../../../core/routing/app_routes.dart';
+import '../../../core/theme/theme.dart';
+import '../../../core/widgets/widgets.dart';
 
 /// Driver diagnostics, step 2: three questions that narrow the cause down.
 class DiagnosticsChatScreen extends StatefulWidget {

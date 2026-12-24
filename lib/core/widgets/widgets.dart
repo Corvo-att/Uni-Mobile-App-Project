@@ -1,5 +1,6 @@
 export 'app_alert.dart';
 export 'app_badge.dart';
+export 'app_bottom_nav.dart';
 export 'app_button.dart';
 export 'app_chip.dart';
 export 'app_icon_button.dart';

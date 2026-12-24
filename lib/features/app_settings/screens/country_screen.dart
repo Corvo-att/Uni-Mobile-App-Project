@@ -23,7 +23,6 @@ class _CountryScreenState extends State<CountryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Tsl7tkColors.white,
       appBar: const Tsl7tkAppBar(title: 'Country'),
       body: SingleChildScrollView(
         padding: Tsl7tkSpacing.screenAll,
